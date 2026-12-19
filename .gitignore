@@ -1,0 +1,13 @@
+# Secrets & local environment
+.env
+
+# Raw archived payloads & local data
+data/raw_vault/*
+!data/raw_vault/.gitkeep
+
+# Python & tool caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
