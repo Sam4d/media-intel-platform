@@ -1,0 +1,42 @@
+user_agent: "MediaIntelPipeline/0.1 (+local-research-aggregator)"
+
+rss_feeds:
+  # English feeds (22)
+  - {source_id: bbc_world, url: "https://feeds.bbci.co.uk/news/world/rss.xml", language: en, poll_interval_sec: 300, default_tz: Europe/London}
+  - {source_id: bbc_business, url: "https://feeds.bbci.co.uk/news/business/rss.xml", language: en, poll_interval_sec: 300, default_tz: Europe/London}
+  - {source_id: bbc_tech, url: "https://feeds.bbci.co.uk/news/technology/rss.xml", language: en, poll_interval_sec: 300, default_tz: Europe/London}
+  - {source_id: guardian_world, url: "https://www.theguardian.com/world/rss", language: en, poll_interval_sec: 300, default_tz: Europe/London}
+  - {source_id: guardian_tech, url: "https://www.theguardian.com/uk/technology/rss", language: en, poll_interval_sec: 300, default_tz: Europe/London}
+  - {source_id: npr_news, url: "https://feeds.npr.org/1001/rss.xml", language: en, poll_interval_sec: 300, default_tz: America/New_York}
+  - {source_id: npr_world, url: "https://feeds.npr.org/1004/rss.xml", language: en, poll_interval_sec: 300, default_tz: America/New_York}
+  - {source_id: nyt_world, url: "https://rss.nytimes.com/services/xml/rss/nyt/World.xml", language: en, poll_interval_sec: 300, default_tz: America/New_York}
+  - {source_id: nyt_tech, url: "https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml", language: en, poll_interval_sec: 300, default_tz: America/New_York}
+  - {source_id: nyt_business, url: "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml", language: en, poll_interval_sec: 300, default_tz: America/New_York}
+  - {source_id: aljazeera_all, url: "https://www.aljazeera.com/xml/rss/all.xml", language: en, poll_interval_sec: 300, default_tz: Asia/Qatar}
+  - {source_id: dw_top, url: "https://rss.dw.com/rdf/rss-en-top", language: en, poll_interval_sec: 300, default_tz: Europe/Berlin}
+  - {source_id: dw_world, url: "https://rss.dw.com/rdf/rss-en-world", language: en, poll_interval_sec: 300, default_tz: Europe/Berlin}
+  - {source_id: france24_en, url: "https://www.france24.com/en/rss", language: en, poll_interval_sec: 300, default_tz: Europe/Paris}
+  - {source_id: bbc_science, url: "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml", language: en, poll_interval_sec: 300, default_tz: Europe/London}
+  - {source_id: abc_au_news, url: "https://www.abc.net.au/news/feed/2942460/rss.xml", language: en, poll_interval_sec: 300, default_tz: Australia/Sydney}
+  - {source_id: hindu_national, url: "https://www.thehindu.com/news/national/feeder/default.rss", language: en, poll_interval_sec: 300, default_tz: Asia/Kolkata}
+  - {source_id: hindu_international, url: "https://www.thehindu.com/news/international/feeder/default.rss", language: en, poll_interval_sec: 300, default_tz: Asia/Kolkata}
+  - {source_id: techcrunch, url: "https://techcrunch.com/feed/", language: en, poll_interval_sec: 300, default_tz: America/Los_Angeles}
+  - {source_id: ars_technica, url: "https://feeds.arstechnica.com/arstechnica/index", language: en, poll_interval_sec: 300, default_tz: America/New_York}
+  - {source_id: the_verge, url: "https://www.theverge.com/rss/index.xml", language: en, poll_interval_sec: 300, default_tz: America/New_York}
+  - {source_id: cnbc_world, url: "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100727362", language: en, poll_interval_sec: 300, default_tz: America/New_York}
+
+  # French feeds (10)
+  - {source_id: lemonde_une, url: "https://www.lemonde.fr/rss/une.xml", language: fr, poll_interval_sec: 300, default_tz: Europe/Paris}
+  - {source_id: lemonde_intl, url: "https://www.lemonde.fr/international/rss_full.xml", language: fr, poll_interval_sec: 300, default_tz: Europe/Paris}
+  - {source_id: france24_fr, url: "https://www.france24.com/fr/rss", language: fr, poll_interval_sec: 300, default_tz: Europe/Paris}
+  - {source_id: franceinfo_titres, url: "https://www.francetvinfo.fr/titres.rss", language: fr, poll_interval_sec: 300, default_tz: Europe/Paris}
+  - {source_id: rfi_fr, url: "https://www.rfi.fr/fr/rss", language: fr, poll_interval_sec: 300, default_tz: Europe/Paris}
+  - {source_id: lefigaro_actualite, url: "https://www.lefigaro.fr/rss/figaro_actualites.xml", language: fr, poll_interval_sec: 300, default_tz: Europe/Paris}
+  - {source_id: liberation_une, url: "https://www.liberation.fr/arc/outboundfeeds/rss-all/?outputType=xml", language: fr, poll_interval_sec: 300, default_tz: Europe/Paris}
+  - {source_id: courrier_intl, url: "https://www.courrierinternational.com/feed/all/rss.xml", language: fr, poll_interval_sec: 300, default_tz: Europe/Paris}
+  - {source_id: radio_canada, url: "https://ici.radio-canada.ca/rss/4159", language: fr, poll_interval_sec: 300, default_tz: America/Toronto}
+  - {source_id: lemonde_economie, url: "https://www.lemonde.fr/economie/rss_full.xml", language: fr, poll_interval_sec: 300, default_tz: Europe/Paris}
+
+gdelt_queries:
+  - {source_id: gdelt_world_en, query: "(economy OR technology OR climate OR diplomacy) sourcelang:eng", language: en, poll_interval_sec: 900, default_tz: UTC, max_records: 50, timespan: "30min"}
+  - {source_id: gdelt_world_fr, query: "(economie OR technologie OR climat OR diplomatie) sourcelang:fra", language: fr, poll_interval_sec: 900, default_tz: UTC, max_records: 50, timespan: "30min"}
