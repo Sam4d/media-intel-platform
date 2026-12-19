@@ -94,35 +94,40 @@ services:
       redis:
         condition: service_healthy
   api:
-    image: media-intel-app:latest
-    container_name: media-intel-api
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aisense-api
     restart: unless-stopped
-    mem_limit: 192m
-    command:
-    - uvicorn
-    - media_intel.api.app:app
-    - --host
-    - 0.0.0.0
-    - --port
-    - '8000'
-    environment:
-      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-aisense}:${POSTGRES_PASSWORD:-aisense_dev_password}@postgres:5432/${POSTGRES_DB:-aisense}
-      REDIS_URL: redis://redis:6379/0
-      RAW_VAULT_DIR: ./data/raw_vault
-    ports:
-    - 127.0.0.1:8000:8000
     depends_on:
       postgres:
         condition: service_healthy
       redis:
         condition: service_healthy
+    environment: &id001
+      DATABASE_URL: postgresql+asyncpg://aisense:aisense_dev_password@postgres:5432/aisense
+      REDIS_URL: redis://redis:6379/0
+      OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_MODEL: qwen2.5:3b
+      OLLAMA_KEEP_ALIVE: 5m
+      ORT_PROVIDERS: CPUExecutionProvider
+      ORT_INTRA_OP_THREADS: '4'
+      ORT_INTER_OP_THREADS: '1'
+    volumes: &id002
+    - ./configs:/app/configs:ro
+    - ./models:/app/models:ro
+    - ./data/iptc:/app/data/iptc:ro
+    - ./data/raw_vault:/app/data/raw_vault
+    ports:
+    - 127.0.0.1:8000:8000
+    mem_limit: 2g
     healthcheck:
       test:
       - CMD
-      - python
-      - -c
-      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')
-      interval: 10s
+      - curl
+      - -sf
+      - http://127.0.0.1:8000/health
+      interval: 15s
       timeout: 5s
       retries: 5
   ollama:
@@ -138,6 +143,61 @@ services:
       CUDA_VISIBLE_DEVICES: ''
     volumes:
     - ollama_data:/root/.ollama
+  ingestion-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aisense-ingestion-worker
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment: *id001
+    volumes: *id002
+    command:
+    - /app/.venv/bin/python
+    - -m
+    - media_intel.ingestion.worker
+    mem_limit: 1g
+  enrichment-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aisense-enrichment-worker
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment: *id001
+    volumes: *id002
+    command:
+    - /app/.venv/bin/python
+    - -m
+    - media_intel.enrichment.worker
+    mem_limit: 3g
+  sentinel-scheduler:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aisense-sentinel-scheduler
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment: *id001
+    volumes: *id002
+    command:
+    - /bin/sh
+    - -c
+    - while true; do /app/.venv/bin/python -m media_intel.intelligence.sentinel --window-hours
+      1 --baseline-days 7; sleep 900; done
+    mem_limit: 512m
 volumes:
   pg_data: null
   redis_data: null
