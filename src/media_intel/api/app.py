@@ -9,6 +9,7 @@ from sqlalchemy import func, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from media_intel.api.intelligence import router as intelligence_router
+from media_intel.api.metrics import router as metrics_router
 from media_intel.api.ui import router as ui_router
 from media_intel.config import settings
 from media_intel.ingestion.worker import CONSUMER_GROUP
@@ -23,6 +24,7 @@ from media_intel.streams import (
 app = FastAPI(title="Media Intel Platform API", version="0.6.0")
 app.include_router(ui_router)
 app.include_router(intelligence_router)
+app.include_router(metrics_router)
 
 
 async def get_redis() -> AsyncGenerator[aioredis.Redis, None]:
