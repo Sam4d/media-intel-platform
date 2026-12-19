@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Media Intel Platform — Analyst Workbench</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            slatebg: '#0b1120',
+            panel: '#111827',
+            borderc: '#1f2937'
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slatebg text-slate-100 min-h-screen font-sans antialiased">
+  <!-- Top Header + Live System Telemetry Bar -->
+  <header class="border-b border-borderc bg-panel/90 backdrop-blur sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-sm">
+          MI
+        </div>
+        <div>
+          <h1 class="text-base font-semibold tracking-tight text-white">Media Intel Platform</h1>
+          <p class="text-xs text-slate-400">Local-First AI Sense &amp; Intelligence Workbench</p>
+        </div>
+      </div>
+
+      <div id="telemetry-bar" class="flex flex-wrap items-center gap-2 text-xs">
+        <span id="badge-health" class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300">
+          Checking health...
+        </span>
+        <span id="badge-enriched" class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300">
+          Enriched: --
+        </span>
+        <span id="badge-pending" class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300">
+          Pending: --
+        </span>
+        <span id="badge-dlq" class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300">
+          DLQ: --
+        </span>
+        <a href="/docs" target="_blank" class="px-2.5 py-1 rounded-full bg-indigo-950 text-indigo-300 border border-indigo-800 hover:bg-indigo-900">
+          OpenAPI Docs
+        </a>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-7xl mx-auto px-4 flex gap-1 border-t border-borderc/60 overflow-x-auto">
+      <button data-tab="search" class="tab-btn px-4 py-2.5 text-sm font-medium border-b-2 border-indigo-500 text-white">
+        Hybrid Search
+      </button>
+      <button data-tab="entities" class="tab-btn px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200">
+        Brand Intelligence
+      </button>
+      <button data-tab="inbrief" class="tab-btn px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200">
+        InBrief RAG Studio
+      </button>
+      <button data-tab="sentinel" class="tab-btn px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200">
+        Sentinel Crisis Command
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-6">
+    <!-- TAB 1: HYBRID RRF SEARCH -->
+    <section id="tab-search" class="tab-panel space-y-5">
+      <form id="search-form" class="bg-panel border border-borderc rounded-xl p-4 grid grid-cols-1 md:grid-cols-12 gap-3">
+        <input id="search-q" type="text" required minlength="2"
+          placeholder="Search news semantically & lexically (e.g. aviation safety delays, ceasefire, inflation)..."
+          class="md:col-span-6 bg-slate-900 border border-slate-700 rounded-lg px-3.5 py-2 text-sm text-white focus:outline-none focus:border-indigo-500" />
+        <select id="search-lang" class="md:col-span-2 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200">
+          <option value="">All Languages</option>
+          <option value="en">English (en)</option>
+          <option value="fr">French (fr)</option>
+          <option value="es">Spanish (es)</option>
+          <option value="de">German (de)</option>
+        </select>
+        <select id="search-entity" class="md:col-span-2 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200">
+          <option value="">All Entities</option>
+        </select>
+        <button type="submit"
+          class="md:col-span-2 bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm rounded-lg px-4 py-2 transition">
+          Hybrid Search
+        </button>
+      </form>
+
+      <div id="search-meta" class="text-xs text-slate-400"></div>
+      <div id="search-results" class="space-y-3"></div>
+    </section>
+
+    <!-- TAB 2: BRAND INTELLIGENCE -->
+    <section id="tab-entities" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-4 bg-panel border border-borderc rounded-xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-semibold text-white">Monitored Entities</h2>
+          <button id="refresh-entities-btn" class="text-xs text-indigo-400 hover:text-indigo-300">Refresh</button>
+        </div>
+        <div id="entities-list" class="space-y-2 max-h-[65vh] overflow-y-auto pr-1"></div>
+      </div>
+
+      <div class="lg:col-span-8 bg-panel border border-borderc rounded-xl p-5">
+        <div id="entity-analytics-panel" class="text-sm text-slate-400">
+          Select a monitored entity on the left to inspect sentiment breakdown, 8-point relevance, and PR pull-through.
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: INBRIEF RAG STUDIO -->
+    <section id="tab-inbrief" class="tab-panel hidden space-y-5">
+      <form id="inbrief-form" class="bg-panel border border-borderc rounded-xl p-4 grid grid-cols-1 md:grid-cols-12 gap-3">
+        <input id="inbrief-query" type="text" required minlength="3"
+          placeholder="Ask for a cited executive brief (e.g. Summarize recent political and conflict coverage)..."
+          class="md:col-span-6 bg-slate-900 border border-slate-700 rounded-lg px-3.5 py-2 text-sm text-white focus:outline-none focus:border-indigo-500" />
+        <select id="inbrief-entity" class="md:col-span-2 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200">
+          <option value="">All Entities</option>
+        </select>
+        <select id="inbrief-bullets" class="md:col-span-2 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200">
+          <option value="3">3 Bullets</option>
+          <option value="4" selected>4 Bullets</option>
+          <option value="5">5 Bullets</option>
+        </select>
+        <button id="inbrief-submit" type="submit"
+          class="md:col-span-2 bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-sm rounded-lg px-4 py-2 transition">
+          Generate Brief
+        </button>
+      </form>
+
+      <div id="inbrief-output" class="space-y-4"></div>
+    </section>
+
+    <!-- TAB 4: SENTINEL CRISIS COMMAND -->
+    <section id="tab-sentinel" class="tab-panel hidden space-y-5">
+      <div class="bg-panel border border-borderc rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <h2 class="text-sm font-semibold text-white">Sentinel Rolling Z-Score Alerts</h2>
+          <select id="sentinel-status-filter" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-200">
+            <option value="">All Statuses</option>
+            <option value="open" selected>Open</option>
+            <option value="acknowledged">Acknowledged</option>
+            <option value="resolved">Resolved</option>
+          </select>
+        </div>
+        <button id="sentinel-scan-btn"
+          class="bg-rose-600 hover:bg-rose-500 text-white font-medium text-xs rounded-lg px-4 py-2 transition">
+          Run Sentinel Scan Now
+        </button>
+      </div>
+
+      <div id="sentinel-banner" class="hidden text-xs px-3.5 py-2 rounded-lg border"></div>
+      <div id="sentinel-alerts-list" class="space-y-3"></div>
+    </section>
+  </main>
+
+  <script>
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => (
+      { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+    ));
+
+    // Tab Navigation
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach((b) => {
+          b.classList.remove('border-indigo-500', 'text-white');
+          b.classList.add('border-transparent', 'text-slate-400');
+        });
+        btn.classList.add('border-indigo-500', 'text-white');
+        btn.classList.remove('border-transparent', 'text-slate-400');
+
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
+        document.getElementById(`tab-${target}`).classList.remove('hidden');
+
+        if (target === 'entities') loadEntities();
+        if (target === 'sentinel') loadSentinelAlerts();
+      });
+    });
+
+    // Telemetry Bar
+    async function loadTelemetry() {
+      try {
+        const [hRes, sRes] = await Promise.all([fetch('/health'), fetch('/stats')]);
+        const h = await hRes.json();
+        const s = await sRes.json();
+
+        const hb = document.getElementById('badge-health');
+        hb.textContent = h.status === 'ok' ? 'System: OK' : 'System: Degraded';
+        hb.className = h.status === 'ok'
+          ? 'px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-800'
+          : 'px-2.5 py-1 rounded-full bg-rose-950 text-rose-300 border border-rose-800';
+
+        const byStatus = s.articles?.by_status || {};
+        document.getElementById('badge-enriched').textContent = `Enriched: ${byStatus.enriched || 0}`;
+        document.getElementById('badge-pending').textContent = `Pending: ${byStatus.pending_enrichment || 0}`;
+        document.getElementById('badge-dlq').textContent = `DLQ: ${s.streams?.dlq ?? 0}`;
+      } catch (err) {
+        console.error('Telemetry error', err);
+      }
+    }
+
+    // Entities Roster + Populate Dropdowns
+    async function loadEntities() {
+      const listEl = document.getElementById('entities-list');
+      listEl.innerHTML = '<p class="text-xs text-slate-400">Loading entities...</p>';
+      try {
+        const res = await fetch('/entities');
+        const data = await res.json();
+        const items = data.items || [];
+
+        const searchSel = document.getElementById('search-entity');
+        const ibSel = document.getElementById('inbrief-entity');
+        const opts = '<option value="">All Entities</option>' + items.map(
+          (e) => `<option value="${esc(e.wikidata_qid)}">${esc(e.canonical_name)} (${esc(e.wikidata_qid)})</option>`
+        ).join('');
+        searchSel.innerHTML = opts;
+        ibSel.innerHTML = opts;
+
+        listEl.innerHTML = items.map((e) => {
+          const sent = e.avg_sentiment === null ? '--' : (e.avg_sentiment >= 0 ? `+${e.avg_sentiment}` : `${e.avg_sentiment}`);
+          return `
+            <button onclick="loadEntityAnalytics('${esc(e.wikidata_qid)}')"
+              class="w-full text-left p-3 rounded-lg bg-slate-900/80 hover:bg-slate-800 border border-slate-800 transition">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-medium text-sm text-white">${esc(e.canonical_name)}</span>
+                <span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300">${e.mention_count} mentions</span>
+              </div>
+              <div class="mt-1 flex items-center justify-between text-xs text-slate-400">
+                <span>${esc(e.wikidata_qid)} · ${esc(e.entity_type)}</span>
+                <span>Avg Sent: ${sent}</span>
+              </div>
+            </button>`;
+        }).join('') || '<p class="text-xs text-slate-400">No monitored entities synced yet.</p>';
+      } catch (err) {
+        listEl.innerHTML = `<p class="text-xs text-rose-400">Error loading entities: ${esc(err)}</p>`;
+      }
+    }
+
+    async function loadEntityAnalytics(qid) {
+      const panel = document.getElementById('entity-analytics-panel');
+      panel.innerHTML = '<p class="text-xs text-slate-400">Loading analytics...</p>';
+      try {
+        const res = await fetch(`/entities/${encodeURIComponent(qid)}/analytics?hours=168&limit=10`);
+        const d = await res.json();
+        const sb = d.sentiment_breakdown || { positive: 0, neutral: 0, negative: 0 };
+        const total = Math.max(1, sb.positive + sb.neutral + sb.negative);
+        const posW = Math.round((sb.positive / total) * 100);
+        const neuW = Math.round((sb.neutral / total) * 100);
+        const negW = Math.max(0, 100 - posW - neuW);
+
+        panel.innerHTML = `
+          <div class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderc pb-3">
+              <div>
+                <h3 class="text-lg font-semibold text-white">${esc(d.entity.canonical_name)}</h3>
+                <p class="text-xs text-slate-400">${esc(d.entity.wikidata_qid)} · ${esc(d.entity.entity_type)} · Last ${d.window_hours}h</p>
+              </div>
+              <div class="flex gap-2 text-xs">
+                <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">Articles: ${d.unique_articles}</span>
+                <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">Avg Rel: ${d.avg_relevance_8pt ?? '--'}/8</span>
+                <span class="px-2.5 py-1 rounded bg-indigo-950 text-indigo-300 border border-indigo-800">
+                  Pull-Through: ${Math.round((d.pull_through.pull_through_rate || 0) * 100)}%
+                </span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs text-slate-300 mb-1.5">
+                <span class="text-emerald-400">Positive: ${sb.positive}</span>
+                <span class="text-slate-400">Neutral: ${sb.neutral}</span>
+                <span class="text-rose-400">Negative: ${sb.negative}</span>
+              </div>
+              <div class="h-2.5 w-full rounded-full bg-slate-800 overflow-hidden flex">
+                <div style="width:${posW}%" class="bg-emerald-500"></div>
+                <div style="width:${neuW}%" class="bg-slate-500"></div>
+                <div style="width:${negW}%" class="bg-rose-500"></div>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Recent Mentions</h4>
+              ${(d.recent_articles || []).map((a) => `
+                <div class="p-3 rounded-lg bg-slate-900/70 border border-slate-800 flex flex-wrap justify-between gap-2">
+                  <div class="max-w-xl">
+                    <a href="${esc(a.url)}" target="_blank" class="text-sm font-medium text-indigo-300 hover:underline">${esc(a.title)}</a>
+                    <p class="text-xs text-slate-400 mt-0.5">${esc(a.source_domain)} · ${esc(a.published_at)}</p>
+                  </div>
+                  <div class="flex items-center gap-2 text-xs">
+                    <span class="px-2 py-0.5 rounded bg-slate-800">${esc(a.sentiment_label || 'neutral')} (${a.sentiment_score ?? 0})</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-800">Rel ${a.relevance_8pt ?? '-'}/8</span>
+                  </div>
+                </div>`).join('') || '<p class="text-xs text-slate-500">No recent mentions in this window.</p>'}
+            </div>
+          </div>`;
+      } catch (err) {
+        panel.innerHTML = `<p class="text-xs text-rose-400">Error loading analytics: ${esc(err)}</p>`;
+      }
+    }
+
+    // Hybrid Search
+    document.getElementById('search-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const q = document.getElementById('search-q').value.trim();
+      const lang = document.getElementById('search-lang').value;
+      const qid = document.getElementById('search-entity').value;
+      const resultsEl = document.getElementById('search-results');
+      const metaEl = document.getElementById('search-meta');
+
+      resultsEl.innerHTML = '<p class="text-xs text-slate-400">Running Hybrid RRF search...</p>';
+      const params = new URLSearchParams({ q, limit: '15' });
+      if (lang) params.set('language', lang);
+      if (qid) params.set('wikidata_qid', qid);
+
+      try {
+        const res = await fetch(`/articles/hybrid-search?${params.toString()}`);
+        const data = await res.json();
+        metaEl.textContent = `Showing ${data.count} fused results (Reciprocal Rank Fusion) for "${data.query}"`;
+
+        resultsEl.innerHTML = (data.items || []).map((art) => `
+          <article class="bg-panel border border-borderc rounded-xl p-4 hover:border-slate-700 transition">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <a href="${esc(art.url)}" target="_blank" class="text-base font-semibold text-white hover:text-indigo-300">
+                ${esc(art.title)}
+              </a>
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800">
+                RRF ${art.rrf_score}
+              </span>
+            </div>
+            <div class="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-400">
+              <span>${esc(art.source_domain)}</span>
+              <span>·</span>
+              <span>${esc(art.language)}</span>
+              <span>·</span>
+              <span>${esc(art.published_at)}</span>
+              ${art.lexical_rank ? `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">Lex #${art.lexical_rank}</span>` : ''}
+              ${art.semantic_rank ? `<span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300">Sem #${art.semantic_rank} (cos ${art.cosine_similarity})</span>` : ''}
+            </div>
+            <div class="mt-2.5 flex flex-wrap gap-1.5">
+              ${(art.iptc_topics || []).map((t) => `
+                <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800/90 text-slate-300 border border-slate-700">
+                  ${esc(t.label)} (${t.score})
+                </span>`).join('')}
+            </div>
+          </article>`).join('') || '<p class="text-sm text-slate-400">No matching articles found.</p>';
+      } catch (err) {
+        resultsEl.innerHTML = `<p class="text-xs text-rose-400">Search error: ${esc(err)}</p>`;
+      }
+    });
+
+    // InBrief RAG Studio
+    document.getElementById('inbrief-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('inbrief-submit');
+      const outEl = document.getElementById('inbrief-output');
+      const body = {
+        query: document.getElementById('inbrief-query').value.trim(),
+        max_bullets: Number(document.getElementById('inbrief-bullets').value),
+        limit: 5,
+      };
+      const qid = document.getElementById('inbrief-entity').value;
+      if (qid) body.wikidata_qid = qid;
+
+      btn.disabled = true;
+      btn.textContent = 'Generating (CPU LLM)...';
+      outEl.innerHTML = '<div class="bg-panel border border-borderc rounded-xl p-4 text-sm text-slate-300">Retrieving pgvector context &amp; generating grounded brief via local Ollama qwen2.5:3b (takes ~25-45s on CPU)...</div>';
+
+      try {
+        const res = await fetch('/intelligence/inbrief', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || `HTTP ${res.status}`);
+
+        const badgeColor = (st) => st === 'supported'
+          ? 'bg-emerald-950 text-emerald-300 border-emerald-800'
+          : st === 'unverified'
+            ? 'bg-amber-950 text-amber-300 border-amber-800'
+            : 'bg-rose-950 text-rose-300 border-rose-800';
+
+        outEl.innerHTML = `
+          <div class="bg-panel border border-borderc rounded-xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderc pb-3">
+              <h3 class="text-sm font-semibold text-white">Executive Brief (${esc(data.model)})</h3>
+              <div class="flex gap-2 text-xs">
+                <span class="px-2.5 py-1 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
+                  Grounding Score: ${Math.round((data.grounding_score || 0) * 100)}%
+                </span>
+                <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300">
+                  ${Math.round(data.latency_ms || 0)} ms
+                </span>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              ${(data.claims || []).map((c) => `
+                <div class="p-3.5 rounded-lg bg-slate-900/80 border border-slate-800">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                    <span class="text-[11px] uppercase font-semibold px-2 py-0.5 rounded border ${badgeColor(c.status)}">
+                      ${esc(c.status)} · sim ${c.entailment_score}
+                    </span>
+                    <span class="text-xs text-slate-400">Citations: ${c.citations.map((n) => `[${n}]`).join(' ') || 'None'}</span>
+                  </div>
+                  <p class="text-sm text-slate-100">${esc(c.text)}</p>
+                  ${c.evidence_sentence ? `<p class="mt-2 text-xs text-slate-400 italic border-l-2 border-slate-700 pl-2.5">Evidence: "${esc(c.evidence_sentence)}"</p>` : ''}
+                </div>`).join('') || '<p class="text-sm text-slate-400">No claims returned (check enriched article count).</p>'}
+            </div>
+
+            <div class="pt-2 border-t border-borderc">
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Cited Sources</h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                ${(data.sources || []).map((s) => `
+                  <a href="${esc(s.url)}" target="_blank" class="p-2.5 rounded-lg bg-slate-900/60 hover:bg-slate-800 border border-slate-800 text-xs">
+                    <span class="font-bold text-indigo-400">[${s.index}]</span>
+                    <span class="text-slate-200 font-medium">${esc(s.title)}</span>
+                    <div class="text-slate-500 mt-0.5">${esc(s.source_domain)} · ${esc(s.published_at)}</div>
+                  </a>`).join('')}
+              </div>
+            </div>
+          </div>`;
+      } catch (err) {
+        outEl.innerHTML = `<div class="bg-rose-950/50 border border-rose-800 rounded-xl p-4 text-sm text-rose-200">InBrief failed: ${esc(err.message || err)}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Generate Brief';
+      }
+    });
+
+    // Sentinel Crisis Command
+    async function loadSentinelAlerts() {
+      const status = document.getElementById('sentinel-status-filter').value;
+      const listEl = document.getElementById('sentinel-alerts-list');
+      listEl.innerHTML = '<p class="text-xs text-slate-400">Loading Sentinel alerts...</p>';
+      const qs = status ? `?status=${encodeURIComponent(status)}` : '';
+      try {
+        const res = await fetch(`/sentinel/alerts${qs}`);
+        const data = await res.json();
+        listEl.innerHTML = (data.items || []).map((a) => `
+          <div class="bg-panel border border-borderc rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold uppercase px-2 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-800">
+                  ${esc(a.alert_type)}
+                </span>
+                <span class="text-sm font-semibold text-white">${esc(a.canonical_name)}</span>
+                <span class="text-xs text-slate-400">(${esc(a.wikidata_qid)})</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-1.5">
+                Z-score: <strong class="text-slate-200">${a.z_score}</strong> ·
+                Current: <strong class="text-slate-200">${a.current_value}</strong> vs Baseline ${a.baseline_mean} ·
+                Domains: <strong class="text-slate-200">${a.unique_domains}</strong> ·
+                Triggered: ${esc(a.triggered_at)}
+              </p>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              <span class="px-2 py-1 rounded bg-slate-800 text-slate-300 uppercase">${esc(a.status)}</span>
+              ${a.status !== 'acknowledged' ? `<button onclick="triageAlert(${a.id}, 'acknowledged')" class="px-2.5 py-1 rounded bg-amber-900/70 hover:bg-amber-800 text-amber-200">Acknowledge</button>` : ''}
+              ${a.status !== 'resolved' ? `<button onclick="triageAlert(${a.id}, 'resolved')" class="px-2.5 py-1 rounded bg-emerald-900/70 hover:bg-emerald-800 text-emerald-200">Resolve</button>` : ''}
+            </div>
+          </div>`).join('') || '<p class="text-sm text-slate-400">No Sentinel alerts matching this filter.</p>';
+      } catch (err) {
+        listEl.innerHTML = `<p class="text-xs text-rose-400">Error loading alerts: ${esc(err)}</p>`;
+      }
+    }
+
+    async function triageAlert(alertId, status) {
+      await fetch(`/sentinel/alerts/${alertId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status }),
+      });
+      loadSentinelAlerts();
+    }
+
+    document.getElementById('sentinel-status-filter').addEventListener('change', loadSentinelAlerts);
+    document.getElementById('refresh-entities-btn').addEventListener('click', loadEntities);
+    document.getElementById('sentinel-scan-btn').addEventListener('click', async () => {
+      const banner = document.getElementById('sentinel-banner');
+      banner.className = 'text-xs px-3.5 py-2 rounded-lg border bg-slate-900 border-slate-700 text-slate-300';
+      banner.textContent = 'Running Sentinel scan across all monitored entities...';
+      try {
+        const res = await fetch('/sentinel/scan', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ window_hours: 1, baseline_days: 7, z_threshold: 2.5, min_unique_domains: 3 }),
+        });
+        const data = await res.json();
+        banner.className = 'text-xs px-3.5 py-2 rounded-lg border bg-emerald-950 border-emerald-800 text-emerald-300';
+        banner.textContent = `Sentinel scan finished: ${data.alerts_created} new alert(s) created.`;
+        loadSentinelAlerts();
+      } catch (err) {
+        banner.className = 'text-xs px-3.5 py-2 rounded-lg border bg-rose-950 border-rose-800 text-rose-300';
+        banner.textContent = `Sentinel scan failed: ${err}`;
+      }
+    });
+
+    // Boot
+    loadTelemetry();
+    loadEntities();
+  </script>
+</body>
+</html>
