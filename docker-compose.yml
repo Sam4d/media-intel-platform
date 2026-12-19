@@ -9,104 +9,136 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-aisense_dev_password}
       POSTGRES_DB: ${POSTGRES_DB:-aisense}
     ports:
-      - "127.0.0.1:5432:5432"
+    - 127.0.0.1:5432:5432
     volumes:
-      - pg_data:/var/lib/postgresql/data
+    - pg_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-aisense} -d ${POSTGRES_DB:-aisense}"]
+      test:
+      - CMD-SHELL
+      - pg_isready -U ${POSTGRES_USER:-aisense} -d ${POSTGRES_DB:-aisense}
       interval: 5s
       timeout: 5s
       retries: 10
-
   redis:
     image: redis:7-alpine
     container_name: media-intel-redis
     restart: unless-stopped
     mem_limit: 640m
     command:
-      - redis-server
-      - --maxmemory
-      - 512mb
-      - --maxmemory-policy
-      - noeviction
-      - --appendonly
-      - "yes"
+    - redis-server
+    - --maxmemory
+    - 512mb
+    - --maxmemory-policy
+    - noeviction
+    - --appendonly
+    - 'yes'
     ports:
-      - "127.0.0.1:6379:6379"
+    - 127.0.0.1:6379:6379
     volumes:
-      - redis_data:/data
+    - redis_data:/data
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test:
+      - CMD
+      - redis-cli
+      - ping
       interval: 5s
       timeout: 3s
       retries: 10
-
   collector:
     build: .
     image: media-intel-app:latest
     container_name: media-intel-collector
-    user: "${UID:-1000}:${GID:-1000}"
+    user: ${UID:-1000}:${GID:-1000}
     restart: unless-stopped
     mem_limit: 200m
-    command: ["python", "-u", "-m", "media_intel.ingestion.collector"]
+    command:
+    - python
+    - -u
+    - -m
+    - media_intel.ingestion.collector
     environment:
       HOME: /tmp
       DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-aisense}:${POSTGRES_PASSWORD:-aisense_dev_password}@postgres:5432/${POSTGRES_DB:-aisense}
       REDIS_URL: redis://redis:6379/0
       RAW_VAULT_DIR: ./data/raw_vault
     volumes:
-      - ./data/raw_vault:/app/data/raw_vault
-      - ./configs:/app/configs:ro
+    - ./data/raw_vault:/app/data/raw_vault
+    - ./configs:/app/configs:ro
     depends_on:
       postgres:
         condition: service_healthy
       redis:
         condition: service_healthy
-
   worker:
     image: media-intel-app:latest
     container_name: media-intel-worker
-    user: "${UID:-1000}:${GID:-1000}"
+    user: ${UID:-1000}:${GID:-1000}
     restart: unless-stopped
     mem_limit: 384m
-    command: ["python", "-u", "-m", "media_intel.ingestion.worker"]
+    command:
+    - python
+    - -u
+    - -m
+    - media_intel.ingestion.worker
     environment:
       HOME: /tmp
       DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-aisense}:${POSTGRES_PASSWORD:-aisense_dev_password}@postgres:5432/${POSTGRES_DB:-aisense}
       REDIS_URL: redis://redis:6379/0
       RAW_VAULT_DIR: ./data/raw_vault
     volumes:
-      - ./data/raw_vault:/app/data/raw_vault
-      - ./configs:/app/configs:ro
+    - ./data/raw_vault:/app/data/raw_vault
+    - ./configs:/app/configs:ro
     depends_on:
       postgres:
         condition: service_healthy
       redis:
         condition: service_healthy
-
   api:
     image: media-intel-app:latest
     container_name: media-intel-api
     restart: unless-stopped
     mem_limit: 192m
-    command: ["uvicorn", "media_intel.api.app:app", "--host", "0.0.0.0", "--port", "8000"]
+    command:
+    - uvicorn
+    - media_intel.api.app:app
+    - --host
+    - 0.0.0.0
+    - --port
+    - '8000'
     environment:
       DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-aisense}:${POSTGRES_PASSWORD:-aisense_dev_password}@postgres:5432/${POSTGRES_DB:-aisense}
       REDIS_URL: redis://redis:6379/0
       RAW_VAULT_DIR: ./data/raw_vault
     ports:
-      - "127.0.0.1:8000:8000"
+    - 127.0.0.1:8000:8000
     depends_on:
       postgres:
         condition: service_healthy
       redis:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')
       interval: 10s
       timeout: 5s
       retries: 5
-
+  ollama:
+    image: ollama/ollama:latest
+    container_name: aisense-ollama
+    restart: unless-stopped
+    ports:
+    - 127.0.0.1:11434:11434
+    environment:
+      OLLAMA_KEEP_ALIVE: 5m
+      OLLAMA_NUM_PARALLEL: '1'
+      OLLAMA_MAX_LOADED_MODELS: '1'
+      CUDA_VISIBLE_DEVICES: ''
+    volumes:
+    - ollama_data:/root/.ollama
 volumes:
-  pg_data:
-  redis_data:
+  pg_data: null
+  redis_data: null
+  ollama_data: null
