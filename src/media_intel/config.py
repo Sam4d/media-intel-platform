@@ -14,5 +14,11 @@ class Settings(BaseSettings):
     redis_url: str = "redis://127.0.0.1:6379/0"
     raw_vault_dir: str = "./data/raw_vault"
 
+    # Project 2 ONNX Runtime CPU settings (i3-8100 4-core)
+    models_dir: str = "./models"
+    ort_providers: str = "CPUExecutionProvider"
+    ort_intra_op_threads: int = 4
+    ort_inter_op_threads: int = 1
+
 
 settings = Settings()
