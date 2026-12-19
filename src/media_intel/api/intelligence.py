@@ -8,6 +8,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import desc, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from media_intel.api.security import enforce_inbrief_guard
 from media_intel.enrichment.iptc import BgeEmbedder
 from media_intel.enrichment.onnx_loader import get_onnx_models
 from media_intel.intelligence.inbrief import InBriefGenerator
@@ -290,7 +291,10 @@ async def entity_analytics(
     }
 
 
-@router.post("/intelligence/inbrief")
+@router.post(
+    "/intelligence/inbrief",
+    dependencies=[Depends(enforce_inbrief_guard)],
+)
 async def generate_inbrief(
     payload: InBriefRequest,
     session: DbSession,
