@@ -41,6 +41,68 @@ services:
       timeout: 3s
       retries: 10
 
+  collector:
+    build: .
+    image: media-intel-app:latest
+    container_name: media-intel-collector
+    restart: unless-stopped
+    mem_limit: 256m
+    command: ["python", "-u", "-m", "media_intel.ingestion.collector"]
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-aisense}:${POSTGRES_PASSWORD:-aisense_dev_password}@postgres:5432/${POSTGRES_DB:-aisense}
+      REDIS_URL: redis://redis:6379/0
+      RAW_VAULT_DIR: ./data/raw_vault
+    volumes:
+      - ./data/raw_vault:/app/data/raw_vault
+      - ./configs:/app/configs:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    image: media-intel-app:latest
+    container_name: media-intel-worker
+    restart: unless-stopped
+    mem_limit: 320m
+    command: ["python", "-u", "-m", "media_intel.ingestion.worker"]
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-aisense}:${POSTGRES_PASSWORD:-aisense_dev_password}@postgres:5432/${POSTGRES_DB:-aisense}
+      REDIS_URL: redis://redis:6379/0
+      RAW_VAULT_DIR: ./data/raw_vault
+    volumes:
+      - ./data/raw_vault:/app/data/raw_vault
+      - ./configs:/app/configs:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  api:
+    image: media-intel-app:latest
+    container_name: media-intel-api
+    restart: unless-stopped
+    mem_limit: 192m
+    command: ["uvicorn", "media_intel.api.app:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-aisense}:${POSTGRES_PASSWORD:-aisense_dev_password}@postgres:5432/${POSTGRES_DB:-aisense}
+      REDIS_URL: redis://redis:6379/0
+      RAW_VAULT_DIR: ./data/raw_vault
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
 volumes:
   pg_data:
   redis_data:

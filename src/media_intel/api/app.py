@@ -1,5 +1,5 @@
 from collections.abc import AsyncGenerator
-from typing import Any
+from typing import Annotated, Any
 
 import redis.asyncio as aioredis
 from fastapi import Depends, FastAPI, Query
@@ -29,11 +29,12 @@ async def get_redis() -> AsyncGenerator[aioredis.Redis, None]:
         await client.aclose()
 
 
+DbSession = Annotated[AsyncSession, Depends(get_session)]
+RedisClient = Annotated[aioredis.Redis, Depends(get_redis)]
+
+
 @app.get("/health")
-async def health(
-    session: AsyncSession = Depends(get_session),
-    redis_client: aioredis.Redis = Depends(get_redis),
-) -> JSONResponse:
+async def health(session: DbSession, redis_client: RedisClient) -> JSONResponse:
     pg_ok = False
     redis_ok = False
     try:
@@ -56,10 +57,7 @@ async def health(
 
 
 @app.get("/stats")
-async def stats(
-    session: AsyncSession = Depends(get_session),
-    redis_client: aioredis.Redis = Depends(get_redis),
-) -> dict[str, Any]:
+async def stats(session: DbSession, redis_client: RedisClient) -> dict[str, Any]:
     rows = (
         await session.execute(
             select(Article.language, Article.status, func.count(Article.id))
@@ -100,10 +98,10 @@ async def stats(
 
 @app.get("/articles/search")
 async def search_articles(
-    q: str = Query(min_length=2, max_length=200),
-    language: str | None = Query(default=None, min_length=2, max_length=16),
-    limit: int = Query(default=10, ge=1, le=100),
-    session: AsyncSession = Depends(get_session),
+    q: Annotated[str, Query(min_length=2, max_length=200)],
+    session: DbSession,
+    language: Annotated[str | None, Query(min_length=2, max_length=16)] = None,
+    limit: Annotated[int, Query(ge=1, le=100)] = 10,
 ) -> dict[str, Any]:
     ts_query = func.plainto_tsquery("simple", q)
     rank = func.ts_rank(Article.search_vector, ts_query).label("rank")
