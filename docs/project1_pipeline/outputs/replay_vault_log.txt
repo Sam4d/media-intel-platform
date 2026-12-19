@@ -1,0 +1,4 @@
+Postgres count before replay: 944
+Replayed 7 raw vault files to stream:raw_articles in 0.02s
+Postgres count after replay:  944
+New duplicate rows created:   0

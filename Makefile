@@ -1,7 +1,7 @@
 .PHONY: up down logs ps stats health test lint migrate replay
 
 up:
-	docker compose up -d --build
+	UID=$$(id -u) GID=$$(id -g) docker compose up -d --build
 
 down:
 	docker compose down

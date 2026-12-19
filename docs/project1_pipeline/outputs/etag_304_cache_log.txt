@@ -1,0 +1,9 @@
+# Live RSS Poll Cycle Showing Redis ETag / Last-Modified 304 Cache Hits
+2026-12-19 19:37:02 [info     ] rss_not_modified               source_id=guardian_tech
+2026-12-19 19:37:02 [info     ] rss_not_modified               source_id=guardian_world
+2026-12-19 19:37:02 [info     ] rss_not_modified               source_id=ars_technica
+2026-12-19 19:37:02 [info     ] rss_not_modified               source_id=the_verge
+2026-12-19 19:37:02 [info     ] rss_not_modified               source_id=aljazeera_all
+2026-12-19 19:37:02 [info     ] rss_not_modified               source_id=franceinfo_titres
+2026-12-19 19:37:02 [info     ] rss_not_modified               source_id=techcrunch
+2026-12-19 19:37:04 [info     ] rss_cycle_complete             elapsed_sec=2.39 failed=0 failed_sources=[] fetched=25 not_modified=7 published=25

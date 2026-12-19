@@ -1,0 +1,47 @@
+=== DRILL 1: 500-ITEM TRAFFIC BURST ===
+Replayed 500 raw vault files to stream:raw_articles in 0.14s
+Burst drained in 45s | Worker RAM: 81.52MiB / 384MiB | OOMKilled: false
+Articles before: 944 | after: 944 (duplicate delta: 0)
+
+=== DRILL 2: 30-SECOND POSTGRESQL OUTAGE & ZERO-DATA-LOSS RECOVERY ===
+ Container media-intel-postgres Stopping 
+ Container media-intel-postgres Stopped 
+Waiting 30s with Postgres stopped...
+Health during outage: {"status":"degraded","postgres":"down","redis":"up"} [HTTP 503]
+Worker backoff log sample:
+media-intel-worker  | 2026-12-19 14:08:30 [warning  ] db_unavailable_backing_off     backoff_sec=4.0 error='gaierror: [Errno -3] Temporary failure in name resolution' message_id=1797689307885-0
+media-intel-worker  | 2026-12-19 14:08:34 [warning  ] db_unavailable_backing_off     backoff_sec=8.0 error='gaierror: [Errno -3] Temporary failure in name resolution' message_id=1797689307885-0
+media-intel-worker  | 2026-12-19 14:08:42 [warning  ] db_unavailable_backing_off     backoff_sec=16.0 error='gaierror: [Errno -3] Temporary failure in name resolution' message_id=1797689307885-0
+ Container media-intel-postgres Starting 
+ Container media-intel-postgres Started 
+PG OUTAGE DRILL PASSED: Auto-recovered in 2s after restart!
+
+=== DRILL 3: WORKER CRASH (docker kill) & XAUTOCLAIM PEL RECOVERY ===
+Worker killed with SIGKILL | Orphaned PEL entries detected: 2
+Waiting for Docker auto-restart + 30s XAUTOCLAIM sweep...
+media-intel-worker  | 2026-12-19 14:07:06 [warning  ] message_quarantined_to_dlq     attempts=3 error='Malformed RSS/XML: <unknown>:2:1: not well-formed (invalid token)' message_id=1797689225044-0 raw_payload_path=data/raw_vault/poison_pill_proof.xml source_id=bbc_world
+media-intel-worker  | 2026-12-19 14:08:27 [warning  ] db_unavailable_backing_off     backoff_sec=1.0 error='gaierror: [Errno -3] Temporary failure in name resolution' message_id=1797689307885-0
+media-intel-worker  | 2026-12-19 14:08:28 [warning  ] db_unavailable_backing_off     backoff_sec=2.0 error='gaierror: [Errno -3] Temporary failure in name resolution' message_id=1797689307885-0
+media-intel-worker  | 2026-12-19 14:08:30 [warning  ] db_unavailable_backing_off     backoff_sec=4.0 error='gaierror: [Errno -3] Temporary failure in name resolution' message_id=1797689307885-0
+media-intel-worker  | 2026-12-19 14:08:34 [warning  ] db_unavailable_backing_off     backoff_sec=8.0 error='gaierror: [Errno -3] Temporary failure in name resolution' message_id=1797689307885-0
+media-intel-worker  | 2026-12-19 14:08:42 [warning  ] db_unavailable_backing_off     backoff_sec=16.0 error='gaierror: [Errno -3] Temporary failure in name resolution' message_id=1797689307885-0
+
+=== POST-DRILL HEALTH & STATS ===
+{"status":"ok","postgres":"up","redis":"up"}
+{"articles":{"total":944,"by_language":{"en":680,"fr":264},"by_status":{"pending_enrichment":944}},"streams":{"raw_articles":823,"clean_articles":947,"dlq":0,"pel_pending":2}}
+
+=== DRILL 3 COMPLETION: WORKER RESTART & XAUTOCLAIM RECOVERY ===
+After worker restart -> PEL: 4 | Lag: 18
+=== Worker Recovery Logs ===
+media-intel-worker  | 2026-12-19 14:08:27 [warning  ] db_unavailable_backing_off     backoff_sec=1.0 error='gaierror: [Errno -3] Temporary failure in name resolution' message_id=1797689307885-0
+media-intel-worker  | 2026-12-19 14:08:28 [warning  ] db_unavailable_backing_off     backoff_sec=2.0 error='gaierror: [Errno -3] Temporary failure in name resolution' message_id=1797689307885-0
+media-intel-worker  | 2026-12-19 14:08:30 [warning  ] db_unavailable_backing_off     backoff_sec=4.0 error='gaierror: [Errno -3] Temporary failure in name resolution' message_id=1797689307885-0
+media-intel-worker  | 2026-12-19 14:08:34 [warning  ] db_unavailable_backing_off     backoff_sec=8.0 error='gaierror: [Errno -3] Temporary failure in name resolution' message_id=1797689307885-0
+media-intel-worker  | 2026-12-19 14:08:42 [warning  ] db_unavailable_backing_off     backoff_sec=16.0 error='gaierror: [Errno -3] Temporary failure in name resolution' message_id=1797689307885-0
+media-intel-worker  | /app/.venv/lib/python3.11/site-packages/urllib3/contrib/socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+media-intel-worker  |   warnings.warn(
+media-intel-worker  | 2026-12-19 14:11:50 [info     ] pel_reclaimed_on_startup       count=2
+=== Post-Recovery Stats ===
+{"articles":{"total":949,"by_language":{"en":685,"fr":264},"by_status":{"pending_enrichment":949}},"streams":{"raw_articles":852,"clean_articles":952,"dlq":0,"pel_pending":2}}
+
+=== DRILL 3 COMPLETION: WORKER RESTART & XAUTOCLAIM RECOVERY ===

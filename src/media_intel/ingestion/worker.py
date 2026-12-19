@@ -243,6 +243,7 @@ class IngestionWorker:
         if reclaimed:
             logger.info("pel_reclaimed_on_startup", count=reclaimed)
 
+        last_reclaim = time.monotonic()
         while True:
             batches = await self.redis.xreadgroup(
                 groupname=self.group,
@@ -254,6 +255,11 @@ class IngestionWorker:
             if not batches:
                 if drain:
                     break
+                if time.monotonic() - last_reclaim >= 10.0:
+                    swept = await self.reclaim_pending()
+                    if swept:
+                        logger.info("pel_reclaimed_periodic", count=swept)
+                    last_reclaim = time.monotonic()
                 continue
             for _, messages in batches:
                 for msg_id, fields in messages:

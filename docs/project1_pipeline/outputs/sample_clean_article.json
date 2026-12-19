@@ -1,0 +1,32 @@
+[
+    {
+        "id": 3871,
+        "url": "https://www.france24.com/en/displaced-families-face-flooding-and-risk-of-disease-in-gaza",
+        "title": "War in Gaza: Displaced families face flooding and risk of disease",
+        "status": "pending_enrichment",
+        "simhash": 1080206310439812850,
+        "language": "en",
+        "url_hash": "b2857d7a881f094b2cdfd92e18ab8c4738edff0ba7b7a13171100055909a9c96",
+        "source_id": "france24_en",
+        "fetched_at": "2026-12-19T14:05:42.363611+00:00",
+        "body_preview": "For several weeks, heavy rainfall has caused flooding across the Gaza Strip, where the humanitarian situation is already critical. More than one million Palestinians are currently living in tents, leaving them particularly vulnerable to the harsh weather conditions and their impa",
+        "published_at": "2026-12-19T14:03:30+00:00",
+        "source_domain": "france24.com",
+        "raw_payload_path": "data/raw_vault/2026/12/19/france24_en/20261219T140542Z_1925f3d62598.xml"
+    },
+    {
+        "id": 3610,
+        "url": "https://www.rfi.fr/fr/am%C3%A9riques/20261219-%C3%A9tats-unis-washington-autorise-pr%C3%A8s-de-sept-milliards-de-dollars-de-vente-d-armes-%C3%A0-isra%C3%ABl",
+        "title": "États-Unis: Washington autorise près de sept milliards de dollars de vente d'armes à Israël",
+        "status": "pending_enrichment",
+        "simhash": 5671832376453360727,
+        "language": "fr",
+        "url_hash": "655d731fc95fd474e7b42d0dea9abfcebcb9300ea7861c958c4d419d029b2148",
+        "source_id": "rfi_fr",
+        "fetched_at": "2026-12-19T14:02:50.760227+00:00",
+        "body_preview": "Selon les informations du New York Times et les déclarations d'une sénatrice démocrate, l'administration Trump a donné son accord pour la vente d'armes à Israël. Les autorités américaines confirment cette information, sans préciser le montant de la transaction.",
+        "published_at": "2026-12-19T13:56:30+00:00",
+        "source_domain": "rfi.fr",
+        "raw_payload_path": "data/raw_vault/2026/12/19/rfi_fr/20261219T140250Z_abcc88b91daf.xml"
+    }
+]

@@ -45,10 +45,12 @@ services:
     build: .
     image: media-intel-app:latest
     container_name: media-intel-collector
+    user: "${UID:-1000}:${GID:-1000}"
     restart: unless-stopped
-    mem_limit: 256m
+    mem_limit: 200m
     command: ["python", "-u", "-m", "media_intel.ingestion.collector"]
     environment:
+      HOME: /tmp
       DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-aisense}:${POSTGRES_PASSWORD:-aisense_dev_password}@postgres:5432/${POSTGRES_DB:-aisense}
       REDIS_URL: redis://redis:6379/0
       RAW_VAULT_DIR: ./data/raw_vault
@@ -64,10 +66,12 @@ services:
   worker:
     image: media-intel-app:latest
     container_name: media-intel-worker
+    user: "${UID:-1000}:${GID:-1000}"
     restart: unless-stopped
-    mem_limit: 320m
+    mem_limit: 384m
     command: ["python", "-u", "-m", "media_intel.ingestion.worker"]
     environment:
+      HOME: /tmp
       DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-aisense}:${POSTGRES_PASSWORD:-aisense_dev_password}@postgres:5432/${POSTGRES_DB:-aisense}
       REDIS_URL: redis://redis:6379/0
       RAW_VAULT_DIR: ./data/raw_vault

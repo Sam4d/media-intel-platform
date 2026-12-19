@@ -1,0 +1,13 @@
+{
+  "stream": "stream:dlq",
+  "entry_id": "1797689226886-0",
+  "source_stream": "stream:raw_articles",
+  "message_id": "1797689225044-0",
+  "source_id": "bbc_world",
+  "raw_payload_path": "data/raw_vault/poison_pill_proof.xml",
+  "error_type": "PayloadParseError",
+  "error": "Malformed RSS/XML: <unknown>:2:1: not well-formed (invalid token)",
+  "traceback": "NoneType: None\n",
+  "attempts": "3",
+  "quarantined_at": "2026-12-19T14:07:06.886625+00:00"
+}
