@@ -11,6 +11,7 @@ from typing import Any
 os.environ["CUDA_VISIBLE_DEVICES"] = ""
 os.environ["ORT_PROVIDERS"] = "CPUExecutionProvider"
 
+import onnx
 import onnxruntime as ort
 import torch
 from huggingface_hub import hf_hub_download, list_repo_files
@@ -52,10 +53,12 @@ class AbsaOnnxWrapper(torch.nn.Module):
         self,
         input_ids: torch.Tensor,
         attention_mask: torch.Tensor,
+        token_type_ids: torch.Tensor,
     ) -> torch.Tensor:
         out = self.model(
             input_ids=input_ids,
             attention_mask=attention_mask,
+            token_type_ids=token_type_ids,
             return_dict=True,
         )
         return out.logits
@@ -167,12 +170,42 @@ def download_gliner_int8() -> dict[str, Any]:
     return meta
 
 
+def _max_absa_drift(
+    pt_model: torch.nn.Module,
+    tokenizer: Any,
+    onnx_path: Path,
+) -> float:
+    import numpy as np
+
+    sess = ort.InferenceSession(str(onnx_path), providers=["CPUExecutionProvider"])
+    in_names = [i.name for i in sess.get_inputs()]
+    probes = [
+        ("Airbus surges on record A350 deliveries", "Airbus"),
+        ("Boeing stumbles over FAA delays", "Boeing"),
+        ("Boeing scheduled its annual shareholder meeting for Tuesday in Chicago.", "Boeing"),
+    ]
+    max_diff = 0.0
+    for sent, aspect in probes:
+        pt_in = tokenizer(sent, aspect, return_tensors="pt")
+        with torch.no_grad():
+            pt_probs = torch.softmax(pt_model(**pt_in).logits[0], dim=-1).numpy()
+        np_in = tokenizer(sent, aspect, return_tensors="np")
+        ort_in = {k: np_in[k].astype(np.int64) for k in in_names}
+        (ort_logits,) = sess.run(None, ort_in)
+        shifted = ort_logits[0] - np.max(ort_logits[0])
+        ort_probs = np.exp(shifted) / np.sum(np.exp(shifted))
+        max_diff = max(max_diff, float(np.max(np.abs(pt_probs - ort_probs))))
+    return max_diff
+
+
 def export_deberta_absa() -> dict[str, Any]:
+    from onnxruntime.quantization.shape_inference import quant_pre_process
+
     out_dir = MODELS_DIR / "deberta-v3-absa"
     out_dir.mkdir(parents=True, exist_ok=True)
-    int8_path = out_dir / "model_int8.onnx"
+    final_path = out_dir / "model_int8.onnx"
 
-    print(f"[3/3] Exporting & quantizing {ABSA_REPO} -> {int8_path} ...")
+    print(f"[3/3] Exporting & verifying {ABSA_REPO} -> {final_path} ...")
     tokenizer = AutoTokenizer.from_pretrained(ABSA_REPO, use_fast=False)
     tokenizer.save_pretrained(out_dir)
 
@@ -190,33 +223,66 @@ def export_deberta_absa() -> dict[str, Any]:
     )
     with tempfile.TemporaryDirectory() as td, torch.no_grad():
         fp32_path = Path(td) / "model_fp32.onnx"
+        prep_path = Path(td) / "model_prep.onnx"
+        cand_int8_path = Path(td) / "model_cand_int8.onnx"
+
         torch.onnx.export(
             wrapper,
-            (dummy["input_ids"], dummy["attention_mask"]),
+            (dummy["input_ids"], dummy["attention_mask"], dummy["token_type_ids"]),
             str(fp32_path),
-            input_names=["input_ids", "attention_mask"],
+            input_names=["input_ids", "attention_mask", "token_type_ids"],
             output_names=["logits"],
             dynamic_axes={
                 "input_ids": {0: "batch", 1: "seq"},
                 "attention_mask": {0: "batch", 1: "seq"},
+                "token_type_ids": {0: "batch", 1: "seq"},
                 "logits": {0: "batch"},
             },
             opset_version=14,
             do_constant_folding=True,
             dynamo=False,
         )
-        quantize_dynamic(
-            model_input=str(fp32_path),
-            model_output=str(int8_path),
-            weight_type=QuantType.QUInt8,
-            op_types_to_quantize=["MatMul", "Gemm"],
-        )
 
-    meta = inspect_onnx(int8_path)
+        fp32_drift = _max_absa_drift(base_model, tokenizer, fp32_path)
+        print(f"      FP32 ONNX max prob drift vs PyTorch: {fp32_drift:.5f}")
+
+        # Try preprocessed selective INT8 (FFN only); fall back to FP32 if DeBERTa-v3 drifts
+        quant_mode = "fp32_fallback"
+        try:
+            quant_pre_process(str(fp32_path), str(prep_path), skip_symbolic_shape=True)
+            proto = onnx.load(str(prep_path))
+            exclude = [
+                n.name
+                for n in proto.graph.node
+                if any(
+                    tok in n.name.lower()
+                    for tok in ("attention", "rel_", "pooler", "classifier", "embeddings")
+                )
+            ]
+            quantize_dynamic(
+                model_input=str(prep_path),
+                model_output=str(cand_int8_path),
+                weight_type=QuantType.QUInt8,
+                op_types_to_quantize=["MatMul", "Gemm"],
+                nodes_to_exclude=exclude,
+            )
+            int8_drift = _max_absa_drift(base_model, tokenizer, cand_int8_path)
+            print(f"      Selective INT8 max prob drift vs PyTorch: {int8_drift:.5f}")
+            if int8_drift <= 0.08:
+                shutil.copy2(cand_int8_path, final_path)
+                quant_mode = "selective_uint8"
+            else:
+                shutil.copy2(fp32_path, final_path)
+        except Exception as exc:
+            print(f"      INT8 quantization skipped ({exc}); using verified FP32 ONNX.")
+            shutil.copy2(fp32_path, final_path)
+
+    meta = inspect_onnx(final_path)
     meta["repo_id"] = ABSA_REPO
     meta["id2label"] = id2label
-    meta["path"] = int8_path.as_posix()
-    print(f"      Done: {meta['size_mb']} MB | inputs={meta['inputs']} | labels={id2label}")
+    meta["quant_mode"] = quant_mode
+    meta["path"] = final_path.as_posix()
+    print(f"      Done ({quant_mode}): {meta['size_mb']} MB | labels={id2label}")
     return meta
 
 
