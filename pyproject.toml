@@ -10,6 +10,7 @@ requires-python = ">=3.11"
 dependencies = [
     "alembic",
     "asyncpg",
+    "fastapi>=0.168.3",
     "faststream[redis]",
     "feedparser",
     "httpx",
@@ -22,6 +23,7 @@ dependencies = [
     "structlog",
     "trafilatura",
     "tzdata",
+    "uvicorn>=0.58.0",
 ]
 
 [dependency-groups]
