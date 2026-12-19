@@ -8,6 +8,7 @@ from redis.exceptions import ResponseError
 from sqlalchemy import func, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from media_intel.api.intelligence import router as intelligence_router
 from media_intel.config import settings
 from media_intel.ingestion.worker import CONSUMER_GROUP
 from media_intel.storage.db import get_session
@@ -18,7 +19,8 @@ from media_intel.streams import (
     STREAM_RAW_ARTICLES,
 )
 
-app = FastAPI(title="Media Intel Platform API", version="0.2.0")
+app = FastAPI(title="Media Intel Platform API", version="0.5.0")
+app.include_router(intelligence_router)
 
 
 async def get_redis() -> AsyncGenerator[aioredis.Redis, None]:
