@@ -1,0 +1,190 @@
+# Monitored organizations & executives for Wikidata disambiguation and PR pull-through
+entities:
+  - canonical_name: Apple Inc.
+    wikidata_qid: Q312
+    entity_type: organization
+    ambiguous: true
+    min_context_sim: 0.54
+    aliases: ["Apple", "Apple Inc", "Apple Inc.", "AAPL"]
+    description: >-
+      Apple Inc. is an American multinational technology company headquartered in Cupertino
+      that designs consumer electronics, iPhone smartphones, Mac computers, iOS software,
+      Apple Silicon chips, App Store services, and quarterly tech earnings.
+    key_messages:
+      - id: apple_privacy
+        text: Apple emphasizes on-device privacy and user data protection across its ecosystem.
+      - id: apple_ai
+        text: Apple Intelligence brings private generative AI features to iPhone and Mac devices.
+
+  - canonical_name: Shell plc
+    wikidata_qid: Q154950
+    entity_type: organization
+    ambiguous: true
+    min_context_sim: 0.54
+    aliases: ["Shell", "Royal Dutch Shell", "Shell plc", "Shell Oil"]
+    description: >-
+      Shell plc is a British-Dutch multinational oil, natural gas, LNG, refinery, and energy
+      corporation traded on the London Stock Exchange operating offshore drilling, fuel stations,
+      and energy transition investments.
+    key_messages:
+      - id: shell_lng
+        text: Shell expands global liquefied natural gas supply and energy security.
+      - id: shell_transition
+        text: Shell invests in lower-carbon fuels and grid-scale energy transition projects.
+
+  - canonical_name: Delta Air Lines
+    wikidata_qid: Q188920
+    entity_type: organization
+    ambiguous: true
+    min_context_sim: 0.54
+    aliases: ["Delta", "Delta Air Lines", "Delta Airlines", "DAL"]
+    description: >-
+      Delta Air Lines is a major American commercial airline headquartered in Atlanta operating
+      domestic and international passenger flights, airport hubs, aviation fleets, and airfares.
+    key_messages:
+      - id: delta_reliability
+        text: Delta leads US commercial airlines in on-time operational reliability and passenger service.
+
+  - canonical_name: Airbus
+    wikidata_qid: Q67
+    entity_type: organization
+    ambiguous: false
+    aliases: ["Airbus", "Airbus SE", "Airbus Group"]
+    description: >-
+      Airbus SE is a European multinational aerospace corporation manufacturing commercial
+      passenger jets such as the A320 and A350, helicopters, defense aircraft, and space systems.
+    key_messages:
+      - id: airbus_deliveries
+        text: Airbus ramps up commercial aircraft deliveries and sustainable aviation fuel readiness.
+
+  - canonical_name: Boeing
+    wikidata_qid: Q66
+    entity_type: organization
+    ambiguous: false
+    aliases: ["Boeing", "The Boeing Company", "Boeing Co."]
+    description: >-
+      The Boeing Company is an American multinational aerospace and defense manufacturer
+      producing 737 MAX and 787 commercial airliners, defense jets, and spacecraft.
+    key_messages:
+      - id: boeing_safety
+        text: Boeing focuses on manufacturing quality, FAA safety compliance, and production recovery.
+
+  - canonical_name: OpenAI
+    wikidata_qid: Q21708200
+    entity_type: organization
+    ambiguous: false
+    aliases: ["OpenAI", "Open AI"]
+    description: >-
+      OpenAI is an American artificial intelligence research laboratory and company developing
+      ChatGPT, GPT large language models, reasoning AI systems, and enterprise APIs.
+    key_messages:
+      - id: openai_safety
+        text: OpenAI develops frontier AI models with safety alignment and enterprise deployment.
+
+  - canonical_name: NVIDIA
+    wikidata_qid: Q182477
+    entity_type: organization
+    ambiguous: false
+    aliases: ["NVIDIA", "Nvidia", "Nvidia Corp", "NVDA"]
+    description: >-
+      NVIDIA Corporation is an American semiconductor company designing GPUs, CUDA software,
+      data-center AI accelerators, and Blackwell chips powering artificial intelligence training.
+    key_messages:
+      - id: nvidia_ai_infra
+        text: NVIDIA accelerates sovereign AI data centers and next-generation GPU computing.
+
+  - canonical_name: Microsoft
+    wikidata_qid: Q2283
+    entity_type: organization
+    ambiguous: false
+    aliases: ["Microsoft", "Microsoft Corp", "Microsoft Corporation", "MSFT"]
+    description: >-
+      Microsoft Corporation is an American multinational technology company developing Windows,
+      Azure cloud computing, Office 365, Copilot AI tools, and enterprise software.
+    key_messages:
+      - id: msft_cloud_ai
+        text: Microsoft integrates Copilot AI across Azure cloud infrastructure and enterprise software.
+
+  - canonical_name: Alphabet / Google
+    wikidata_qid: Q95
+    entity_type: organization
+    ambiguous: false
+    aliases: ["Google", "Alphabet", "Alphabet Inc.", "Google DeepMind"]
+    description: >-
+      Google and parent company Alphabet Inc. are an American multinational technology company
+      operating Google Search, YouTube, Android, Google Cloud, and Gemini artificial intelligence.
+    key_messages:
+      - id: google_ai
+        text: Google advances Gemini AI across search, cloud infrastructure, and Android devices.
+
+  - canonical_name: Meta Platforms
+    wikidata_qid: Q380
+    entity_type: organization
+    ambiguous: false
+    aliases: ["Meta", "Meta Platforms", "Facebook"]
+    description: >-
+      Meta Platforms is an American social technology conglomerate operating Facebook, Instagram,
+      WhatsApp, Llama open-weight AI models, and virtual reality hardware.
+    key_messages:
+      - id: meta_open_ai
+        text: Meta invests in open-weight Llama AI models and global social messaging platforms.
+
+  - canonical_name: Tesla
+    wikidata_qid: Q478214
+    entity_type: organization
+    ambiguous: false
+    aliases: ["Tesla", "Tesla Inc", "Tesla Motors", "TSLA"]
+    description: >-
+      Tesla Inc. is an American electric vehicle, battery storage, autonomous driving, and clean
+      energy automotive manufacturer led by Elon Musk.
+    key_messages:
+      - id: tesla_autonomy
+        text: Tesla accelerates electric vehicle adoption, autonomous robotaxis, and grid battery storage.
+
+  - canonical_name: Tim Cook
+    wikidata_qid: Q265852
+    entity_type: person
+    ambiguous: false
+    aliases: ["Tim Cook", "Timothy Cook"]
+    description: >-
+      Tim Cook is the Chief Executive Officer of Apple Inc., overseeing global supply chains,
+      iPhone product launches, and technology policy.
+    key_messages: []
+
+  - canonical_name: Elon Musk
+    wikidata_qid: Q317521
+    entity_type: person
+    ambiguous: false
+    aliases: ["Elon Musk", "Musk"]
+    description: >-
+      Elon Musk is the billionaire business executive and CEO of Tesla and SpaceX and owner of X.
+    key_messages: []
+
+  - canonical_name: Sam Altman
+    wikidata_qid: Q7407093
+    entity_type: person
+    ambiguous: false
+    aliases: ["Sam Altman", "Altman"]
+    description: >-
+      Sam Altman is the Chief Executive Officer of OpenAI and a prominent artificial intelligence
+      executive and startup investor.
+    key_messages: []
+
+  - canonical_name: Satya Nadella
+    wikidata_qid: Q7426870
+    entity_type: person
+    ambiguous: false
+    aliases: ["Satya Nadella", "Nadella"]
+    description: >-
+      Satya Nadella is the Chairman and Chief Executive Officer of Microsoft Corporation.
+    key_messages: []
+
+  - canonical_name: Emmanuel Macron
+    wikidata_qid: Q3052772
+    entity_type: person
+    ambiguous: false
+    aliases: ["Emmanuel Macron", "Macron"]
+    description: >-
+      Emmanuel Macron is the President of France leading French domestic policy, European Union
+      diplomacy, and international defense summits.
+    key_messages: []
