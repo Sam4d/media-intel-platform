@@ -1,0 +1,1241 @@
+{
+  "source": "https://cv.iptc.org/newscodes/mediatopic/?format=jsonld",
+  "level1_count": 17,
+  "level2_count": 120,
+  "total_topics": 137,
+  "topics": [
+    {
+      "code": "medtop:01000000",
+      "label": "arts, culture, entertainment and media",
+      "level": 1,
+      "parent_code": null,
+      "parent_label": null,
+      "definition": "All forms of arts, entertainment, cultural heritage and media",
+      "embedding_text": "arts, culture, entertainment and media: All forms of arts, entertainment, cultural heritage and media"
+    },
+    {
+      "code": "medtop:02000000",
+      "label": "crime, law and justice",
+      "level": 1,
+      "parent_code": null,
+      "parent_label": null,
+      "definition": "The establishment and/or statement of the rules of behaviour in society, the enforcement of these rules, breaches of the rules, the punishment of offenders and the organisations and bodies involved in these activities",
+      "embedding_text": "crime, law and justice: The establishment and/or statement of the rules of behaviour in society, the enforcement of these rules, breaches of the rules, the punishment of offenders and the organisations and bodies involved in these activities"
+    },
+    {
+      "code": "medtop:03000000",
+      "label": "disaster, accident and emergency incident",
+      "level": 1,
+      "parent_code": null,
+      "parent_label": null,
+      "definition": "Man made or natural event resulting in loss of life or injury to living creatures and/or damage to inanimate objects or property",
+      "embedding_text": "disaster, accident and emergency incident: Man made or natural event resulting in loss of life or injury to living creatures and/or damage to inanimate objects or property"
+    },
+    {
+      "code": "medtop:04000000",
+      "label": "economy, business and finance",
+      "level": 1,
+      "parent_code": null,
+      "parent_label": null,
+      "definition": "All matters concerning the planning, production and exchange of wealth.",
+      "embedding_text": "economy, business and finance: All matters concerning the planning, production and exchange of wealth."
+    },
+    {
+      "code": "medtop:05000000",
+      "label": "education",
+      "level": 1,
+      "parent_code": null,
+      "parent_label": null,
+      "definition": "All aspects of furthering knowledge, formally or informally",
+      "embedding_text": "education: All aspects of furthering knowledge, formally or informally"
+    },
+    {
+      "code": "medtop:06000000",
+      "label": "environment",
+      "level": 1,
+      "parent_code": null,
+      "parent_label": null,
+      "definition": "The protection, damage, and condition of the ecosystem of the planet Earth and its surroundings",
+      "embedding_text": "environment: The protection, damage, and condition of the ecosystem of the planet Earth and its surroundings"
+    },
+    {
+      "code": "medtop:07000000",
+      "label": "health",
+      "level": 1,
+      "parent_code": null,
+      "parent_label": null,
+      "definition": "All aspects of physical and mental well-being",
+      "embedding_text": "health: All aspects of physical and mental well-being"
+    },
+    {
+      "code": "medtop:08000000",
+      "label": "human interest",
+      "level": 1,
+      "parent_code": null,
+      "parent_label": null,
+      "definition": "Item that discusses individuals, groups, animals, plants or other objects in an emotional way",
+      "embedding_text": "human interest: Item that discusses individuals, groups, animals, plants or other objects in an emotional way"
+    },
+    {
+      "code": "medtop:09000000",
+      "label": "labour",
+      "level": 1,
+      "parent_code": null,
+      "parent_label": null,
+      "definition": "Social aspects, organisations, rules and conditions affecting the employment of human effort for the generation of wealth or provision of services and the economic support of the unemployed.",
+      "embedding_text": "labour: Social aspects, organisations, rules and conditions affecting the employment of human effort for the generation of wealth or provision of services and the economic support of the unemployed."
+    },
+    {
+      "code": "medtop:10000000",
+      "label": "lifestyle and leisure",
+      "level": 1,
+      "parent_code": null,
+      "parent_label": null,
+      "definition": "Activities undertaken for pleasure, relaxation or recreation outside paid employment, including eating and travel.",
+      "embedding_text": "lifestyle and leisure: Activities undertaken for pleasure, relaxation or recreation outside paid employment, including eating and travel."
+    },
+    {
+      "code": "medtop:11000000",
+      "label": "politics and government",
+      "level": 1,
+      "parent_code": null,
+      "parent_label": null,
+      "definition": "Local, regional, national and international exercise of power, the day-to-day running of government, and the relationships between governing bodies and states.",
+      "embedding_text": "politics and government: Local, regional, national and international exercise of power, the day-to-day running of government, and the relationships between governing bodies and states."
+    },
+    {
+      "code": "medtop:12000000",
+      "label": "religion",
+      "level": 1,
+      "parent_code": null,
+      "parent_label": null,
+      "definition": "Belief systems, institutions and people who provide moral guidance to followers",
+      "embedding_text": "religion: Belief systems, institutions and people who provide moral guidance to followers"
+    },
+    {
+      "code": "medtop:13000000",
+      "label": "science and technology",
+      "level": 1,
+      "parent_code": null,
+      "parent_label": null,
+      "definition": "All aspects pertaining to human understanding of, as well as methodical study and research of natural, formal and social sciences, such as astronomy, linguistics or economics",
+      "embedding_text": "science and technology: All aspects pertaining to human understanding of, as well as methodical study and research of natural, formal and social sciences, such as astronomy, linguistics or economics"
+    },
+    {
+      "code": "medtop:14000000",
+      "label": "society",
+      "level": 1,
+      "parent_code": null,
+      "parent_label": null,
+      "definition": "The concerns, issues, affairs and institutions relevant to human social interactions, problems and welfare, such as poverty, human rights and family planning",
+      "embedding_text": "society: The concerns, issues, affairs and institutions relevant to human social interactions, problems and welfare, such as poverty, human rights and family planning"
+    },
+    {
+      "code": "medtop:15000000",
+      "label": "sport",
+      "level": 1,
+      "parent_code": null,
+      "parent_label": null,
+      "definition": "Competitive activity or skill that involves physical or mental effort and the organisations and bodies involved in these activities",
+      "embedding_text": "sport: Competitive activity or skill that involves physical or mental effort and the organisations and bodies involved in these activities"
+    },
+    {
+      "code": "medtop:16000000",
+      "label": "conflict, war and peace",
+      "level": 1,
+      "parent_code": null,
+      "parent_label": null,
+      "definition": "Acts of socially or politically motivated protest or violence, military activities, geopolitical conflicts, as well as resolution efforts",
+      "embedding_text": "conflict, war and peace: Acts of socially or politically motivated protest or violence, military activities, geopolitical conflicts, as well as resolution efforts"
+    },
+    {
+      "code": "medtop:17000000",
+      "label": "weather",
+      "level": 1,
+      "parent_code": null,
+      "parent_label": null,
+      "definition": "The study, prediction and reporting of meteorological phenomena",
+      "embedding_text": "weather: The study, prediction and reporting of meteorological phenomena"
+    },
+    {
+      "code": "medtop:20000002",
+      "label": "arts and entertainment",
+      "level": 2,
+      "parent_code": "medtop:01000000",
+      "parent_label": "arts, culture, entertainment and media",
+      "definition": "All forms of arts and entertainment",
+      "embedding_text": "arts and entertainment (arts, culture, entertainment and media): All forms of arts and entertainment"
+    },
+    {
+      "code": "medtop:20000038",
+      "label": "culture",
+      "level": 2,
+      "parent_code": "medtop:01000000",
+      "parent_label": "arts, culture, entertainment and media",
+      "definition": "The ideas, customs, arts, traditions of a particular group of persons",
+      "embedding_text": "culture (arts, culture, entertainment and media): The ideas, customs, arts, traditions of a particular group of persons"
+    },
+    {
+      "code": "medtop:20000045",
+      "label": "mass media",
+      "level": 2,
+      "parent_code": "medtop:01000000",
+      "parent_label": "arts, culture, entertainment and media",
+      "definition": "Media addressing a large audience",
+      "embedding_text": "mass media (arts, culture, entertainment and media): Media addressing a large audience"
+    },
+    {
+      "code": "medtop:20000053",
+      "label": "act of terror",
+      "level": 2,
+      "parent_code": "medtop:16000000",
+      "parent_label": "conflict, war and peace",
+      "definition": "Act of violence, often resulting in casualties, designed to raise fear and anxiety in a population",
+      "embedding_text": "act of terror (conflict, war and peace): Act of violence, often resulting in casualties, designed to raise fear and anxiety in a population"
+    },
+    {
+      "code": "medtop:20000056",
+      "label": "armed conflict",
+      "level": 2,
+      "parent_code": "medtop:16000000",
+      "parent_label": "conflict, war and peace",
+      "definition": "Disputes between opposing groups involving the use of weapons, but not necessarily formally declared wars",
+      "embedding_text": "armed conflict (conflict, war and peace): Disputes between opposing groups involving the use of weapons, but not necessarily formally declared wars"
+    },
+    {
+      "code": "medtop:20000065",
+      "label": "civil unrest",
+      "level": 2,
+      "parent_code": "medtop:16000000",
+      "parent_label": "conflict, war and peace",
+      "definition": "Rallies, strikes, demonstrations, riots or other disturbances by a population, often in protest to a government or other organization's policies or actions",
+      "embedding_text": "civil unrest (conflict, war and peace): Rallies, strikes, demonstrations, riots or other disturbances by a population, often in protest to a government or other organization's policies or actions"
+    },
+    {
+      "code": "medtop:20000070",
+      "label": "coup d'etat",
+      "level": 2,
+      "parent_code": "medtop:16000000",
+      "parent_label": "conflict, war and peace",
+      "definition": "The overthrow of an established government by an organised military or political group",
+      "embedding_text": "coup d'etat (conflict, war and peace): The overthrow of an established government by an organised military or political group"
+    },
+    {
+      "code": "medtop:20000071",
+      "label": "massacre",
+      "level": 2,
+      "parent_code": "medtop:16000000",
+      "parent_label": "conflict, war and peace",
+      "definition": "The mass killing of people, usually civilians, during wartime hostilities",
+      "embedding_text": "massacre (conflict, war and peace): The mass killing of people, usually civilians, during wartime hostilities"
+    },
+    {
+      "code": "medtop:20000073",
+      "label": "peace process",
+      "level": 2,
+      "parent_code": "medtop:16000000",
+      "parent_label": "conflict, war and peace",
+      "definition": "Organized actions to end a war or conflict, usually involving peace negotiations and agreements",
+      "embedding_text": "peace process (conflict, war and peace): Organized actions to end a war or conflict, usually involving peace negotiations and agreements"
+    },
+    {
+      "code": "medtop:20000077",
+      "label": "post-war reconstruction",
+      "level": 2,
+      "parent_code": "medtop:16000000",
+      "parent_label": "conflict, war and peace",
+      "definition": "Actions to rebuild a society, economy or political system in an area affected by war",
+      "embedding_text": "post-war reconstruction (conflict, war and peace): Actions to rebuild a society, economy or political system in an area affected by war"
+    },
+    {
+      "code": "medtop:20000082",
+      "label": "crime",
+      "level": 2,
+      "parent_code": "medtop:02000000",
+      "parent_label": "crime, law and justice",
+      "definition": "Violations of laws by individuals, companies or organisations",
+      "embedding_text": "crime (crime, law and justice): Violations of laws by individuals, companies or organisations"
+    },
+    {
+      "code": "medtop:20000106",
+      "label": "judiciary",
+      "level": 2,
+      "parent_code": "medtop:02000000",
+      "parent_label": "crime, law and justice",
+      "definition": "The system of courts of law",
+      "embedding_text": "judiciary (crime, law and justice): The system of courts of law"
+    },
+    {
+      "code": "medtop:20000121",
+      "label": "law",
+      "level": 2,
+      "parent_code": "medtop:02000000",
+      "parent_label": "crime, law and justice",
+      "definition": "The codification of rules of behaviour",
+      "embedding_text": "law (crime, law and justice): The codification of rules of behaviour"
+    },
+    {
+      "code": "medtop:20000129",
+      "label": "law enforcement",
+      "level": 2,
+      "parent_code": "medtop:02000000",
+      "parent_label": "crime, law and justice",
+      "definition": "Agencies that attempt to prevent disobedience to established laws or bring to justice those who disobey those laws",
+      "embedding_text": "law enforcement (crime, law and justice): Agencies that attempt to prevent disobedience to established laws or bring to justice those who disobey those laws"
+    },
+    {
+      "code": "medtop:20000139",
+      "label": "accident and emergency incident",
+      "level": 2,
+      "parent_code": "medtop:03000000",
+      "parent_label": "disaster, accident and emergency incident",
+      "definition": "A sudden, unexpected event that causes unwanted consequences or requires immediate action",
+      "embedding_text": "accident and emergency incident (disaster, accident and emergency incident): A sudden, unexpected event that causes unwanted consequences or requires immediate action"
+    },
+    {
+      "code": "medtop:20000148",
+      "label": "disaster",
+      "level": 2,
+      "parent_code": "medtop:03000000",
+      "parent_label": "disaster, accident and emergency incident",
+      "definition": "A sudden, unplanned event that causes great damage or loss of life, such as an accident or a natural catastrophe",
+      "embedding_text": "disaster (disaster, accident and emergency incident): A sudden, unplanned event that causes great damage or loss of life, such as an accident or a natural catastrophe"
+    },
+    {
+      "code": "medtop:20000168",
+      "label": "emergency response",
+      "level": 2,
+      "parent_code": "medtop:03000000",
+      "parent_label": "disaster, accident and emergency incident",
+      "definition": "The planning and efforts made by people and organizations to help victims of a sudden, unplanned event, natural disaster or crisis",
+      "embedding_text": "emergency response (disaster, accident and emergency incident): The planning and efforts made by people and organizations to help victims of a sudden, unplanned event, natural disaster or crisis"
+    },
+    {
+      "code": "medtop:20000170",
+      "label": "business information",
+      "level": 2,
+      "parent_code": "medtop:04000000",
+      "parent_label": "economy, business and finance",
+      "definition": "Information about individual business entities, including companies, corporations, charities",
+      "embedding_text": "business information (economy, business and finance): Information about individual business entities, including companies, corporations, charities"
+    },
+    {
+      "code": "medtop:20000209",
+      "label": "products and services",
+      "level": 2,
+      "parent_code": "medtop:04000000",
+      "parent_label": "economy, business and finance",
+      "definition": "Products and services consumed by companies and individuals and the companies that manufacture or manage them",
+      "embedding_text": "products and services (economy, business and finance): Products and services consumed by companies and individuals and the companies that manufacture or manage them"
+    },
+    {
+      "code": "medtop:20000344",
+      "label": "economy",
+      "level": 2,
+      "parent_code": "medtop:04000000",
+      "parent_label": "economy, business and finance",
+      "definition": "Production, consumption, distribution and trade activities affecting regions or countries as a whole",
+      "embedding_text": "economy (economy, business and finance): Production, consumption, distribution and trade activities affecting regions or countries as a whole"
+    },
+    {
+      "code": "medtop:20000349",
+      "label": "business enterprise",
+      "level": 2,
+      "parent_code": "medtop:04000000",
+      "parent_label": "economy, business and finance",
+      "definition": "Organisations set up to create and sell a product or service",
+      "embedding_text": "business enterprise (economy, business and finance): Organisations set up to create and sell a product or service"
+    },
+    {
+      "code": "medtop:20000385",
+      "label": "market and exchange",
+      "level": 2,
+      "parent_code": "medtop:04000000",
+      "parent_label": "economy, business and finance",
+      "definition": "Market for buying and selling stocks, currencies, commodities and other goods",
+      "embedding_text": "market and exchange (economy, business and finance): Market for buying and selling stocks, currencies, commodities and other goods"
+    },
+    {
+      "code": "medtop:20000398",
+      "label": "parents group",
+      "level": 2,
+      "parent_code": "medtop:05000000",
+      "parent_label": "education",
+      "definition": "Group of parents set up to support educational activities of their children",
+      "embedding_text": "parents group (education): Group of parents set up to support educational activities of their children"
+    },
+    {
+      "code": "medtop:20000399",
+      "label": "religious education",
+      "level": 2,
+      "parent_code": "medtop:05000000",
+      "parent_label": "education",
+      "definition": "Instruction by any faith about that faith's principles and beliefs, including Sunday school or preparation for a religious rite, such as a bar mitzvah",
+      "embedding_text": "religious education (education): Instruction by any faith about that faith's principles and beliefs, including Sunday school or preparation for a religious rite, such as a bar mitzvah"
+    },
+    {
+      "code": "medtop:20000400",
+      "label": "school",
+      "level": 2,
+      "parent_code": "medtop:05000000",
+      "parent_label": "education",
+      "definition": "A building or institution in which education is provided",
+      "embedding_text": "school (education): A building or institution in which education is provided"
+    },
+    {
+      "code": "medtop:20000410",
+      "label": "social learning",
+      "level": 2,
+      "parent_code": "medtop:05000000",
+      "parent_label": "education",
+      "definition": "The learning of social skills and behaviours through the imitation and observation of others. This can include formal and informal instruction around empathy, emotions and mental health.",
+      "embedding_text": "social learning (education): The learning of social skills and behaviours through the imitation and observation of others. This can include formal and informal instruction around empathy, emotions and mental health."
+    },
+    {
+      "code": "medtop:20000412",
+      "label": "curriculum",
+      "level": 2,
+      "parent_code": "medtop:05000000",
+      "parent_label": "education",
+      "definition": "The courses offered by a learning institution and the regulation of those courses",
+      "embedding_text": "curriculum (education): The courses offered by a learning institution and the regulation of those courses"
+    },
+    {
+      "code": "medtop:20000413",
+      "label": "educational testing and examinations",
+      "level": 2,
+      "parent_code": "medtop:05000000",
+      "parent_label": "education",
+      "definition": "Polices and standards around the testing and assessment of students, including the merits of standardised testing, and testing methods",
+      "embedding_text": "educational testing and examinations (education): Polices and standards around the testing and assessment of students, including the merits of standardised testing, and testing methods"
+    },
+    {
+      "code": "medtop:20000414",
+      "label": "entrance examination",
+      "level": 2,
+      "parent_code": "medtop:05000000",
+      "parent_label": "education",
+      "definition": "Exams for entering colleges, universities and all other higher and lower education institutions",
+      "embedding_text": "entrance examination (education): Exams for entering colleges, universities and all other higher and lower education institutions"
+    },
+    {
+      "code": "medtop:20000415",
+      "label": "students",
+      "level": 2,
+      "parent_code": "medtop:05000000",
+      "parent_label": "education",
+      "definition": "Students as a demographic, including student protests and requests for change and trends among students",
+      "embedding_text": "students (education): Students as a demographic, including student protests and requests for change and trends among students"
+    },
+    {
+      "code": "medtop:20000416",
+      "label": "teachers",
+      "level": 2,
+      "parent_code": "medtop:05000000",
+      "parent_label": "education",
+      "definition": "Teachers as a demographic, including teacher unions, teacher education and training and the criteria for teachers in various locations",
+      "embedding_text": "teachers (education): Teachers as a demographic, including teacher unions, teacher education and training and the criteria for teachers in various locations"
+    },
+    {
+      "code": "medtop:20000418",
+      "label": "climate change",
+      "level": 2,
+      "parent_code": "medtop:06000000",
+      "parent_label": "environment",
+      "definition": "All issues relating to extreme changes in climate, including rising global temperature, debate on the causes and solutions of global warming, greenhouse gases and ways to reduce emissions",
+      "embedding_text": "climate change (environment): All issues relating to extreme changes in climate, including rising global temperature, debate on the causes and solutions of global warming, greenhouse gases and ways to reduce emissions"
+    },
+    {
+      "code": "medtop:20000420",
+      "label": "conservation",
+      "level": 2,
+      "parent_code": "medtop:06000000",
+      "parent_label": "environment",
+      "definition": "Preservation of the natural world, such as wilderness areas, flora and fauna",
+      "embedding_text": "conservation (environment): Preservation of the natural world, such as wilderness areas, flora and fauna"
+    },
+    {
+      "code": "medtop:20000424",
+      "label": "environmental pollution",
+      "level": 2,
+      "parent_code": "medtop:06000000",
+      "parent_label": "environment",
+      "definition": "The contamination of natural resources by harmful substances",
+      "embedding_text": "environmental pollution (environment): The contamination of natural resources by harmful substances"
+    },
+    {
+      "code": "medtop:20000430",
+      "label": "natural resource",
+      "level": 2,
+      "parent_code": "medtop:06000000",
+      "parent_label": "environment",
+      "definition": "Assets afforded by nature without human intervention that can be used for various purposes, such as providing energy or industrial materials",
+      "embedding_text": "natural resource (environment): Assets afforded by nature without human intervention that can be used for various purposes, such as providing energy or industrial materials"
+    },
+    {
+      "code": "medtop:20000441",
+      "label": "nature",
+      "level": 2,
+      "parent_code": "medtop:06000000",
+      "parent_label": "environment",
+      "definition": "The natural world",
+      "embedding_text": "nature (environment): The natural world"
+    },
+    {
+      "code": "medtop:20000446",
+      "label": "disease and condition",
+      "level": 2,
+      "parent_code": "medtop:07000000",
+      "parent_label": "health",
+      "definition": "Any health conditions affecting humans",
+      "embedding_text": "disease and condition (health): Any health conditions affecting humans"
+    },
+    {
+      "code": "medtop:20000461",
+      "label": "health facility",
+      "level": 2,
+      "parent_code": "medtop:07000000",
+      "parent_label": "health",
+      "definition": "Facilities used for any kind of health care",
+      "embedding_text": "health facility (health): Facilities used for any kind of health care"
+    },
+    {
+      "code": "medtop:20000463",
+      "label": "health organisation",
+      "level": 2,
+      "parent_code": "medtop:07000000",
+      "parent_label": "health",
+      "definition": "Specific health organisations, including professional associations, non-profit and international groups",
+      "embedding_text": "health organisation (health): Specific health organisations, including professional associations, non-profit and international groups"
+    },
+    {
+      "code": "medtop:20000464",
+      "label": "health treatment and procedure",
+      "level": 2,
+      "parent_code": "medtop:07000000",
+      "parent_label": "health",
+      "definition": "Remedies, therapies, interventions, medications, testing and treatments to prevent, diagnose, manage or improve a health condition",
+      "embedding_text": "health treatment and procedure (health): Remedies, therapies, interventions, medications, testing and treatments to prevent, diagnose, manage or improve a health condition"
+    },
+    {
+      "code": "medtop:20000480",
+      "label": "government health care",
+      "level": 2,
+      "parent_code": "medtop:07000000",
+      "parent_label": "health",
+      "definition": "Health care provided by governments at any level",
+      "embedding_text": "government health care (health): Health care provided by governments at any level"
+    },
+    {
+      "code": "medtop:20000483",
+      "label": "health insurance",
+      "level": 2,
+      "parent_code": "medtop:07000000",
+      "parent_label": "health",
+      "definition": "Insurance covering medical costs",
+      "embedding_text": "health insurance (health): Insurance covering medical costs"
+    },
+    {
+      "code": "medtop:20000484",
+      "label": "private health care",
+      "level": 2,
+      "parent_code": "medtop:07000000",
+      "parent_label": "health",
+      "definition": "Health care provided by private organisations",
+      "embedding_text": "private health care (health): Health care provided by private organisations"
+    },
+    {
+      "code": "medtop:20000485",
+      "label": "medical profession",
+      "level": 2,
+      "parent_code": "medtop:07000000",
+      "parent_label": "health",
+      "definition": "Profession requiring formal training in the study, diagnosis, treatment, care and prevention of disease, medical condition or injury",
+      "embedding_text": "medical profession (health): Profession requiring formal training in the study, diagnosis, treatment, care and prevention of disease, medical condition or injury"
+    },
+    {
+      "code": "medtop:20000498",
+      "label": "award and prize",
+      "level": 2,
+      "parent_code": "medtop:08000000",
+      "parent_label": "human interest",
+      "definition": "The recognition of an achievement in a field in the form of a symbolic item, such as a plaque or trophy or in the form of a monetary gift, such as a cash prize or grant, given by a government or private institution",
+      "embedding_text": "award and prize (human interest): The recognition of an achievement in a field in the form of a symbolic item, such as a plaque or trophy or in the form of a monetary gift, such as a cash prize or grant, given by a government or private institution"
+    },
+    {
+      "code": "medtop:20000499",
+      "label": "record and achievement",
+      "level": 2,
+      "parent_code": "medtop:08000000",
+      "parent_label": "human interest",
+      "definition": "Non-sport achievement by an individual or group that sets a new record, such as most books read or holding one's breath the longest",
+      "embedding_text": "record and achievement (human interest): Non-sport achievement by an individual or group that sets a new record, such as most books read or holding one's breath the longest"
+    },
+    {
+      "code": "medtop:20000501",
+      "label": "ceremony",
+      "level": 2,
+      "parent_code": "medtop:08000000",
+      "parent_label": "human interest",
+      "definition": "Rituals, such as dedications, wreath laying or celebrating the launching of a ship",
+      "embedding_text": "ceremony (human interest): Rituals, such as dedications, wreath laying or celebrating the launching of a ship"
+    },
+    {
+      "code": "medtop:20000503",
+      "label": "human mishap",
+      "level": 2,
+      "parent_code": "medtop:08000000",
+      "parent_label": "human interest",
+      "definition": "Silly or stupid human errors",
+      "embedding_text": "human mishap (human interest): Silly or stupid human errors"
+    },
+    {
+      "code": "medtop:20000504",
+      "label": "high society",
+      "level": 2,
+      "parent_code": "medtop:08000000",
+      "parent_label": "human interest",
+      "definition": "Life and behaviour of the rich and socialites",
+      "embedding_text": "high society (human interest): Life and behaviour of the rich and socialites"
+    },
+    {
+      "code": "medtop:20000505",
+      "label": "celebrity",
+      "level": 2,
+      "parent_code": "medtop:08000000",
+      "parent_label": "human interest",
+      "definition": "Life and behaviour of famous people",
+      "embedding_text": "celebrity (human interest): Life and behaviour of famous people"
+    },
+    {
+      "code": "medtop:20000509",
+      "label": "employment",
+      "level": 2,
+      "parent_code": "medtop:09000000",
+      "parent_label": "labour",
+      "definition": "The state of having work, usually paid, for a company, organisation, or individual",
+      "embedding_text": "employment (labour): The state of having work, usually paid, for a company, organisation, or individual"
+    },
+    {
+      "code": "medtop:20000521",
+      "label": "employment legislation",
+      "level": 2,
+      "parent_code": "medtop:09000000",
+      "parent_label": "labour",
+      "definition": "Laws governing employment",
+      "embedding_text": "employment legislation (labour): Laws governing employment"
+    },
+    {
+      "code": "medtop:20000523",
+      "label": "labour market",
+      "level": 2,
+      "parent_code": "medtop:09000000",
+      "parent_label": "labour",
+      "definition": "The supply and demand of labour in an economy",
+      "embedding_text": "labour market (labour): The supply and demand of labour in an economy"
+    },
+    {
+      "code": "medtop:20000524",
+      "label": "labour relations",
+      "level": 2,
+      "parent_code": "medtop:09000000",
+      "parent_label": "labour",
+      "definition": "The relationship between workers and employers",
+      "embedding_text": "labour relations (labour): The relationship between workers and employers"
+    },
+    {
+      "code": "medtop:20000531",
+      "label": "retirement",
+      "level": 2,
+      "parent_code": "medtop:09000000",
+      "parent_label": "labour",
+      "definition": "The years after work",
+      "embedding_text": "retirement (labour): The years after work"
+    },
+    {
+      "code": "medtop:20000533",
+      "label": "unemployment",
+      "level": 2,
+      "parent_code": "medtop:09000000",
+      "parent_label": "labour",
+      "definition": "The state of being available to work but not having a job",
+      "embedding_text": "unemployment (labour): The state of being available to work but not having a job"
+    },
+    {
+      "code": "medtop:20000536",
+      "label": "unions",
+      "level": 2,
+      "parent_code": "medtop:09000000",
+      "parent_label": "labour",
+      "definition": "Groups established to represent bodies of workers in order to obtain better workplace conditions through collective bargaining",
+      "embedding_text": "unions (labour): Groups established to represent bodies of workers in order to obtain better workplace conditions through collective bargaining"
+    },
+    {
+      "code": "medtop:20000538",
+      "label": "leisure",
+      "level": 2,
+      "parent_code": "medtop:10000000",
+      "parent_label": "lifestyle and leisure",
+      "definition": "Activities carried out in ones' spare time and not in a competitive way.",
+      "embedding_text": "leisure (lifestyle and leisure): Activities carried out in ones' spare time and not in a competitive way."
+    },
+    {
+      "code": "medtop:20000565",
+      "label": "lifestyle",
+      "level": 2,
+      "parent_code": "medtop:10000000",
+      "parent_label": "lifestyle and leisure",
+      "definition": "The way in which a person lives, including their style and possessions",
+      "embedding_text": "lifestyle (lifestyle and leisure): The way in which a person lives, including their style and possessions"
+    },
+    {
+      "code": "medtop:20000574",
+      "label": "election",
+      "level": 2,
+      "parent_code": "medtop:11000000",
+      "parent_label": "politics and government",
+      "definition": "The selection of government representatives by the casting of votes by the populace",
+      "embedding_text": "election (politics and government): The selection of government representatives by the casting of votes by the populace"
+    },
+    {
+      "code": "medtop:20000587",
+      "label": "fundamental rights",
+      "level": 2,
+      "parent_code": "medtop:14000000",
+      "parent_label": "society",
+      "definition": "The political, social, cultural and economic rights to which all people are entitled, usually upheld by law",
+      "embedding_text": "fundamental rights (society): The political, social, cultural and economic rights to which all people are entitled, usually upheld by law"
+    },
+    {
+      "code": "medtop:20000593",
+      "label": "government",
+      "level": 2,
+      "parent_code": "medtop:11000000",
+      "parent_label": "politics and government",
+      "definition": "The systems, institutions and people who run a political entity",
+      "embedding_text": "government (politics and government): The systems, institutions and people who run a political entity"
+    },
+    {
+      "code": "medtop:20000621",
+      "label": "government policy",
+      "level": 2,
+      "parent_code": "medtop:11000000",
+      "parent_label": "politics and government",
+      "definition": "An overall plan or course of action set out by a government intended to influence and guide decisions",
+      "embedding_text": "government policy (politics and government): An overall plan or course of action set out by a government intended to influence and guide decisions"
+    },
+    {
+      "code": "medtop:20000638",
+      "label": "international relations",
+      "level": 2,
+      "parent_code": "medtop:11000000",
+      "parent_label": "politics and government",
+      "definition": "Relations between nations through negotiation, treaty, or diplomacy",
+      "embedding_text": "international relations (politics and government): Relations between nations through negotiation, treaty, or diplomacy"
+    },
+    {
+      "code": "medtop:20000646",
+      "label": "non-governmental organisation (NGO)",
+      "level": 2,
+      "parent_code": "medtop:11000000",
+      "parent_label": "politics and government",
+      "definition": "Groups officially outside of government that lobby, demonstrate or campaign on a wide range of issues such as economics, the environment and healthcare",
+      "embedding_text": "non-governmental organisation (NGO) (politics and government): Groups officially outside of government that lobby, demonstrate or campaign on a wide range of issues such as economics, the environment and healthcare"
+    },
+    {
+      "code": "medtop:20000648",
+      "label": "political prisoners and dissenters",
+      "level": 2,
+      "parent_code": "medtop:11000000",
+      "parent_label": "politics and government",
+      "definition": "Individuals who put themselves at risk by expressing their political views and the imprisonment of individuals who speak out against a political authority",
+      "embedding_text": "political prisoners and dissenters (politics and government): Individuals who put themselves at risk by expressing their political views and the imprisonment of individuals who speak out against a political authority"
+    },
+    {
+      "code": "medtop:20000657",
+      "label": "belief systems",
+      "level": 2,
+      "parent_code": "medtop:12000000",
+      "parent_label": "religion",
+      "definition": "A set of beliefs prescribed by an institution or text often focusing on the worship of a higher power and the outlining of moral guidelines",
+      "embedding_text": "belief systems (religion): A set of beliefs prescribed by an institution or text often focusing on the worship of a higher power and the outlining of moral guidelines"
+    },
+    {
+      "code": "medtop:20000688",
+      "label": "religious conflict",
+      "level": 2,
+      "parent_code": "medtop:12000000",
+      "parent_label": "religion",
+      "definition": "Conflicts involving religious differences",
+      "embedding_text": "religious conflict (religion): Conflicts involving religious differences"
+    },
+    {
+      "code": "medtop:20000690",
+      "label": "religious festival and holiday",
+      "level": 2,
+      "parent_code": "medtop:12000000",
+      "parent_label": "religion",
+      "definition": "Holy day or period of observance in a religion which is sometimes a public holiday",
+      "embedding_text": "religious festival and holiday (religion): Holy day or period of observance in a religion which is sometimes a public holiday"
+    },
+    {
+      "code": "medtop:20000696",
+      "label": "religious ritual",
+      "level": 2,
+      "parent_code": "medtop:12000000",
+      "parent_label": "religion",
+      "definition": "Established religious rituals such as mass, baptism, prayer meetings and bar and bat mitzvah",
+      "embedding_text": "religious ritual (religion): Established religious rituals such as mass, baptism, prayer meetings and bar and bat mitzvah"
+    },
+    {
+      "code": "medtop:20000697",
+      "label": "religious facility",
+      "level": 2,
+      "parent_code": "medtop:12000000",
+      "parent_label": "religion",
+      "definition": "Any facility where a group carries out its religious rites",
+      "embedding_text": "religious facility (religion): Any facility where a group carries out its religious rites"
+    },
+    {
+      "code": "medtop:20000702",
+      "label": "relations between religion and government",
+      "level": 2,
+      "parent_code": "medtop:12000000",
+      "parent_label": "religion",
+      "definition": "Matters arising from the relationship between religions and a government, including the question of whether churches should pay taxes, the push to keep religion out of publicly funded institutions and the freedom, or lack of to wear religious symbols in a school setting",
+      "embedding_text": "relations between religion and government (religion): Matters arising from the relationship between religions and a government, including the question of whether churches should pay taxes, the push to keep religion out of publicly funded institutions and the freedom, or lack of to wear religious symbols in a school setting"
+    },
+    {
+      "code": "medtop:20000703",
+      "label": "religious leader",
+      "level": 2,
+      "parent_code": "medtop:12000000",
+      "parent_label": "religion",
+      "definition": "Person or persons who have a ritual, juridical or otherwise leading role in their respective church or religion",
+      "embedding_text": "religious leader (religion): Person or persons who have a ritual, juridical or otherwise leading role in their respective church or religion"
+    },
+    {
+      "code": "medtop:20000705",
+      "label": "religious text",
+      "level": 2,
+      "parent_code": "medtop:12000000",
+      "parent_label": "religion",
+      "definition": "Texts regarded as holy or important by a religion",
+      "embedding_text": "religious text (religion): Texts regarded as holy or important by a religion"
+    },
+    {
+      "code": "medtop:20000710",
+      "label": "biomedical science",
+      "level": 2,
+      "parent_code": "medtop:13000000",
+      "parent_label": "science and technology",
+      "definition": "The application of biology-based science to medical fields such as research, health monitoring or medical treatment",
+      "embedding_text": "biomedical science (science and technology): The application of biology-based science to medical fields such as research, health monitoring or medical treatment"
+    },
+    {
+      "code": "medtop:20000715",
+      "label": "mathematics",
+      "level": 2,
+      "parent_code": "medtop:13000000",
+      "parent_label": "science and technology",
+      "definition": "The study of structure, space, change and number in abstract, often using symbolic logic and language, and including subjects such as geometry, algebra or trigonometry",
+      "embedding_text": "mathematics (science and technology): The study of structure, space, change and number in abstract, often using symbolic logic and language, and including subjects such as geometry, algebra or trigonometry"
+    },
+    {
+      "code": "medtop:20000717",
+      "label": "natural science",
+      "level": 2,
+      "parent_code": "medtop:13000000",
+      "parent_label": "science and technology",
+      "definition": "The sciences that deal with matter, energy and the physical world, including physics, biology, chemistry and astronomy",
+      "embedding_text": "natural science (science and technology): The sciences that deal with matter, energy and the physical world, including physics, biology, chemistry and astronomy"
+    },
+    {
+      "code": "medtop:20000735",
+      "label": "scientific research",
+      "level": 2,
+      "parent_code": "medtop:13000000",
+      "parent_label": "science and technology",
+      "definition": "The scientific and methodical investigation of events, procedures and interactions to explain why they occur, or to find solutions for problems",
+      "embedding_text": "scientific research (science and technology): The scientific and methodical investigation of events, procedures and interactions to explain why they occur, or to find solutions for problems"
+    },
+    {
+      "code": "medtop:20000741",
+      "label": "scientific institution",
+      "level": 2,
+      "parent_code": "medtop:13000000",
+      "parent_label": "science and technology",
+      "definition": "Institution that carries out or governs scientific work, such as the National Academy of Arts and Sciences",
+      "embedding_text": "scientific institution (science and technology): Institution that carries out or governs scientific work, such as the National Academy of Arts and Sciences"
+    },
+    {
+      "code": "medtop:20000742",
+      "label": "social sciences",
+      "level": 2,
+      "parent_code": "medtop:13000000",
+      "parent_label": "science and technology",
+      "definition": "The study of human society in such aspects as linguistics, anthropology, economics or sociology",
+      "embedding_text": "social sciences (science and technology): The study of human society in such aspects as linguistics, anthropology, economics or sociology"
+    },
+    {
+      "code": "medtop:20000755",
+      "label": "scientific standards",
+      "level": 2,
+      "parent_code": "medtop:13000000",
+      "parent_label": "science and technology",
+      "definition": "Nationally or internationally established rules governing scientific and technological study and development, such as calibration standards for scientific tools or equipment",
+      "embedding_text": "scientific standards (science and technology): Nationally or internationally established rules governing scientific and technological study and development, such as calibration standards for scientific tools or equipment"
+    },
+    {
+      "code": "medtop:20000756",
+      "label": "technology and engineering",
+      "level": 2,
+      "parent_code": "medtop:13000000",
+      "parent_label": "science and technology",
+      "definition": "The study and practice of industrial or applied sciences such as physics, hydrodynamics or thermodynamics",
+      "embedding_text": "technology and engineering (science and technology): The study and practice of industrial or applied sciences such as physics, hydrodynamics or thermodynamics"
+    },
+    {
+      "code": "medtop:20000768",
+      "label": "communities",
+      "level": 2,
+      "parent_code": "medtop:14000000",
+      "parent_label": "society",
+      "definition": "A group of individuals actively sharing a common value or interest",
+      "embedding_text": "communities (society): A group of individuals actively sharing a common value or interest"
+    },
+    {
+      "code": "medtop:20000770",
+      "label": "demographics",
+      "level": 2,
+      "parent_code": "medtop:14000000",
+      "parent_label": "society",
+      "definition": "The study of human populations and their characteristics, for example statistics or trends around aging populations in a particular geographic region",
+      "embedding_text": "demographics (society): The study of human populations and their characteristics, for example statistics or trends around aging populations in a particular geographic region"
+    },
+    {
+      "code": "medtop:20000771",
+      "label": "immigration",
+      "level": 2,
+      "parent_code": "medtop:14000000",
+      "parent_label": "society",
+      "definition": "The movement of individuals or groups of people from one country to another",
+      "embedding_text": "immigration (society): The movement of individuals or groups of people from one country to another"
+    },
+    {
+      "code": "medtop:20000772",
+      "label": "emigration",
+      "level": 2,
+      "parent_code": "medtop:14000000",
+      "parent_label": "society",
+      "definition": "Leaving one's country of residence to settle permanently elsewhere",
+      "embedding_text": "emigration (society): Leaving one's country of residence to settle permanently elsewhere"
+    },
+    {
+      "code": "medtop:20000775",
+      "label": "discrimination",
+      "level": 2,
+      "parent_code": "medtop:14000000",
+      "parent_label": "society",
+      "definition": "Unfair treatment of, or policies or practices against, individuals or groups of people on the basis of real or perceived membership in a group, such as race, sexual orientation, political or religious beliefs, age or height",
+      "embedding_text": "discrimination (society): Unfair treatment of, or policies or practices against, individuals or groups of people on the basis of real or perceived membership in a group, such as race, sexual orientation, political or religious beliefs, age or height"
+    },
+    {
+      "code": "medtop:20000780",
+      "label": "family",
+      "level": 2,
+      "parent_code": "medtop:14000000",
+      "parent_label": "society",
+      "definition": "A group of people related genetically or by a legal bond, or who consider themselves part of a familial unit regardless of genetic or legal status",
+      "embedding_text": "family (society): A group of people related genetically or by a legal bond, or who consider themselves part of a familial unit regardless of genetic or legal status"
+    },
+    {
+      "code": "medtop:20000788",
+      "label": "demographic group",
+      "level": 2,
+      "parent_code": "medtop:14000000",
+      "parent_label": "society",
+      "definition": "A subset of society with shared traits",
+      "embedding_text": "demographic group (society): A subset of society with shared traits"
+    },
+    {
+      "code": "medtop:20000799",
+      "label": "social condition",
+      "level": 2,
+      "parent_code": "medtop:14000000",
+      "parent_label": "society",
+      "definition": "The circumstances or state of affairs affecting a person's life, welfare and relations with others in a society",
+      "embedding_text": "social condition (society): The circumstances or state of affairs affecting a person's life, welfare and relations with others in a society"
+    },
+    {
+      "code": "medtop:20000802",
+      "label": "social problem",
+      "level": 2,
+      "parent_code": "medtop:14000000",
+      "parent_label": "society",
+      "definition": "Issues related to human rights, human welfare and other areas of societal concern",
+      "embedding_text": "social problem (society): Issues related to human rights, human welfare and other areas of societal concern"
+    },
+    {
+      "code": "medtop:20000808",
+      "label": "values",
+      "level": 2,
+      "parent_code": "medtop:14000000",
+      "parent_label": "society",
+      "definition": "A person's or group's principles or standards of behaviour, which guide their way of living and choices made",
+      "embedding_text": "values (society): A person's or group's principles or standards of behaviour, which guide their way of living and choices made"
+    },
+    {
+      "code": "medtop:20000817",
+      "label": "welfare",
+      "level": 2,
+      "parent_code": "medtop:14000000",
+      "parent_label": "society",
+      "definition": "Help for those in need of food, housing, health and other services",
+      "embedding_text": "welfare (society): Help for those in need of food, housing, health and other services"
+    },
+    {
+      "code": "medtop:20000822",
+      "label": "competitive sport",
+      "level": 2,
+      "parent_code": "medtop:15000000",
+      "parent_label": "sport",
+      "definition": "Sports and their disciplines executed in competitions",
+      "embedding_text": "competitive sport (sport): Sports and their disciplines executed in competitions"
+    },
+    {
+      "code": "medtop:20001103",
+      "label": "disciplinary action in sport",
+      "level": 2,
+      "parent_code": "medtop:15000000",
+      "parent_label": "sport",
+      "definition": "Actions, including fines and suspensions, levied by sports organisations and teams",
+      "embedding_text": "disciplinary action in sport (sport): Actions, including fines and suspensions, levied by sports organisations and teams"
+    },
+    {
+      "code": "medtop:20001104",
+      "label": "drug use in sport",
+      "level": 2,
+      "parent_code": "medtop:15000000",
+      "parent_label": "sport",
+      "definition": "Drug use associated with sport activities, including doping, abuse, testing and permitted medical uses",
+      "embedding_text": "drug use in sport (sport): Drug use associated with sport activities, including doping, abuse, testing and permitted medical uses"
+    },
+    {
+      "code": "medtop:20001108",
+      "label": "sport event",
+      "level": 2,
+      "parent_code": "medtop:15000000",
+      "parent_label": "sport",
+      "definition": "An event featuring one or more sport competitions",
+      "embedding_text": "sport event (sport): An event featuring one or more sport competitions"
+    },
+    {
+      "code": "medtop:20001124",
+      "label": "sport industry",
+      "level": 2,
+      "parent_code": "medtop:15000000",
+      "parent_label": "sport",
+      "definition": "Business issues related to sport",
+      "embedding_text": "sport industry (sport): Business issues related to sport"
+    },
+    {
+      "code": "medtop:20001125",
+      "label": "sport organisation",
+      "level": 2,
+      "parent_code": "medtop:15000000",
+      "parent_label": "sport",
+      "definition": "Organisations, associations or leagues that govern sports",
+      "embedding_text": "sport organisation (sport): Organisations, associations or leagues that govern sports"
+    },
+    {
+      "code": "medtop:20001126",
+      "label": "sport venue",
+      "level": 2,
+      "parent_code": "medtop:15000000",
+      "parent_label": "sport",
+      "definition": "Gymnasiums, stadiums, arenas or facilities where sports events take place",
+      "embedding_text": "sport venue (sport): Gymnasiums, stadiums, arenas or facilities where sports events take place"
+    },
+    {
+      "code": "medtop:20001128",
+      "label": "weather forecast",
+      "level": 2,
+      "parent_code": "medtop:17000000",
+      "parent_label": "weather",
+      "definition": "The long- or short-term meteorological prediction and reporting of the upcoming weather for a given region",
+      "embedding_text": "weather forecast (weather): The long- or short-term meteorological prediction and reporting of the upcoming weather for a given region"
+    },
+    {
+      "code": "medtop:20001129",
+      "label": "weather phenomena",
+      "level": 2,
+      "parent_code": "medtop:17000000",
+      "parent_label": "weather",
+      "definition": "Short- or long-term meteorological phenomena worthy of study, reporting or public advisory such as climate change, storms, heat waves or tornadoes",
+      "embedding_text": "weather phenomena (weather): Short- or long-term meteorological phenomena worthy of study, reporting or public advisory such as climate change, storms, heat waves or tornadoes"
+    },
+    {
+      "code": "medtop:20001130",
+      "label": "weather statistic",
+      "level": 2,
+      "parent_code": "medtop:17000000",
+      "parent_label": "weather",
+      "definition": "Numerical facts about the weather such as temperature, barometric pressure, river levels, humidity or high and low tides",
+      "embedding_text": "weather statistic (weather): Numerical facts about the weather such as temperature, barometric pressure, river levels, humidity or high and low tides"
+    },
+    {
+      "code": "medtop:20001131",
+      "label": "weather warning",
+      "level": 2,
+      "parent_code": "medtop:17000000",
+      "parent_label": "weather",
+      "definition": "Alerts issued to the public about severe or notable weather in their area",
+      "embedding_text": "weather warning (weather): Alerts issued to the public about severe or notable weather in their area"
+    },
+    {
+      "code": "medtop:20001148",
+      "label": "sports transaction",
+      "level": 2,
+      "parent_code": "medtop:15000000",
+      "parent_label": "sport",
+      "definition": "The transfer of an athlete from one team to another, the hiring or drafting of an athlete onto a team or the change in professional status of a player on a team",
+      "embedding_text": "sports transaction (sport): The transfer of an athlete from one team to another, the hiring or drafting of an athlete onto a team or the change in professional status of a player on a team"
+    },
+    {
+      "code": "medtop:20001216",
+      "label": "vocational education",
+      "level": 2,
+      "parent_code": "medtop:05000000",
+      "parent_label": "education",
+      "definition": "Education that provides students with practical experience and training in a particular occupational field. It is sometimes referred to as career education or technical education",
+      "embedding_text": "vocational education (education): Education that provides students with practical experience and training in a particular occupational field. It is sometimes referred to as career education or technical education"
+    },
+    {
+      "code": "medtop:20001217",
+      "label": "educational grading",
+      "level": 2,
+      "parent_code": "medtop:05000000",
+      "parent_label": "education",
+      "definition": "The evaluation of a student's achievement on a test, assignment or course and the policies and methods around assigning those grades",
+      "embedding_text": "educational grading (education): The evaluation of a student's achievement on a test, assignment or course and the policies and methods around assigning those grades"
+    },
+    {
+      "code": "medtop:20001237",
+      "label": "anniversary",
+      "level": 2,
+      "parent_code": "medtop:08000000",
+      "parent_label": "human interest",
+      "definition": "The celebration or commemoration of a significant amount of years since an event or a notable person's birth or death",
+      "embedding_text": "anniversary (human interest): The celebration or commemoration of a significant amount of years since an event or a notable person's birth or death"
+    },
+    {
+      "code": "medtop:20001238",
+      "label": "birthday",
+      "level": 2,
+      "parent_code": "medtop:08000000",
+      "parent_label": "human interest",
+      "definition": "A celebration on the anniversary of a person's birth.",
+      "embedding_text": "birthday (human interest): A celebration on the anniversary of a person's birth."
+    },
+    {
+      "code": "medtop:20001301",
+      "label": "sport achievement",
+      "level": 2,
+      "parent_code": "medtop:15000000",
+      "parent_label": "sport",
+      "definition": "Records or honours earned by athletes for their performance",
+      "embedding_text": "sport achievement (sport): Records or honours earned by athletes for their performance"
+    },
+    {
+      "code": "medtop:20001323",
+      "label": "sports coaching",
+      "level": 2,
+      "parent_code": "medtop:15000000",
+      "parent_label": "sport",
+      "definition": "The staff responsible for the training and on-field management of a sports team",
+      "embedding_text": "sports coaching (sport): The staff responsible for the training and on-field management of a sports team"
+    },
+    {
+      "code": "medtop:20001324",
+      "label": "sports management and ownership",
+      "level": 2,
+      "parent_code": "medtop:15000000",
+      "parent_label": "sport",
+      "definition": "The executive leadership and owners of a sports team",
+      "embedding_text": "sports management and ownership (sport): The executive leadership and owners of a sports team"
+    },
+    {
+      "code": "medtop:20001325",
+      "label": "sports officiating",
+      "level": 2,
+      "parent_code": "medtop:15000000",
+      "parent_label": "sport",
+      "definition": "Referees, umpires, and other staff who enforce the rules of a sport",
+      "embedding_text": "sports officiating (sport): Referees, umpires, and other staff who enforce the rules of a sport"
+    },
+    {
+      "code": "medtop:20001337",
+      "label": "online and remote learning",
+      "level": 2,
+      "parent_code": "medtop:05000000",
+      "parent_label": "education",
+      "definition": "Learning where a student and teacher are not physically present in the same location. Instruction can occur synchronously or asynchronously and utilizes technology such as video conferencing, online assessments and video conferencing.",
+      "embedding_text": "online and remote learning (education): Learning where a student and teacher are not physically present in the same location. Instruction can occur synchronously or asynchronously and utilizes technology such as video conferencing, online assessments and video conferencing."
+    },
+    {
+      "code": "medtop:20001339",
+      "label": "wellness",
+      "level": 2,
+      "parent_code": "medtop:10000000",
+      "parent_label": "lifestyle and leisure",
+      "definition": "The active pursuit of good mental and physical health",
+      "embedding_text": "wellness (lifestyle and leisure): The active pursuit of good mental and physical health"
+    },
+    {
+      "code": "medtop:20001358",
+      "label": "public health",
+      "level": 2,
+      "parent_code": "medtop:07000000",
+      "parent_label": "health",
+      "definition": "Organised public or private measures designed to prevent disease, promote health and prolong life among the population as a whole",
+      "embedding_text": "public health (health): Organised public or private measures designed to prevent disease, promote health and prolong life among the population as a whole"
+    },
+    {
+      "code": "medtop:20001361",
+      "label": "cyber warfare",
+      "level": 2,
+      "parent_code": "medtop:16000000",
+      "parent_label": "conflict, war and peace",
+      "definition": "Cyber attacks, or suspected attacks, involving a government entity as either the sponsor or the target, or preventive measures against these types of actions",
+      "embedding_text": "cyber warfare (conflict, war and peace): Cyber attacks, or suspected attacks, involving a government entity as either the sponsor or the target, or preventive measures against these types of actions"
+    },
+    {
+      "code": "medtop:20001373",
+      "label": "diversity, equity and inclusion",
+      "level": 2,
+      "parent_code": "medtop:14000000",
+      "parent_label": "society",
+      "definition": "Efforts that seeks to promote the fair treatment and full participation of groups of people who have historically been underrepresented or subject to discrimination on the basis of identity or disability",
+      "embedding_text": "diversity, equity and inclusion (society): Efforts that seeks to promote the fair treatment and full participation of groups of people who have historically been underrepresented or subject to discrimination on the basis of identity or disability"
+    },
+    {
+      "code": "medtop:20001374",
+      "label": "sustainability",
+      "level": 2,
+      "parent_code": "medtop:06000000",
+      "parent_label": "environment",
+      "definition": "Actions by organizations, governments, and individuals in response to environmental problems",
+      "embedding_text": "sustainability (environment): Actions by organizations, governments, and individuals in response to environmental problems"
+    },
+    {
+      "code": "medtop:20001377",
+      "label": "war victims",
+      "level": 2,
+      "parent_code": "medtop:16000000",
+      "parent_label": "conflict, war and peace",
+      "definition": "Individuals who are injured or killed in a war or armed conflict, including civilians",
+      "embedding_text": "war victims (conflict, war and peace): Individuals who are injured or killed in a war or armed conflict, including civilians"
+    }
+  ]
+}
