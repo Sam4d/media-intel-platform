@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="100%" role="img" aria-label="System topology diagram">
+  <rect width="1200" height="520" fill="#F7F7F5"/>
+  <line x1="40" y1="56" x2="1160" y2="56" stroke="#111111" stroke-width="1.5"/>
+  <text x="40" y="38" fill="#111111" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2">FIG 01 / END-TO-END SYSTEM TOPOLOGY</text>
+  <text x="1160" y="38" text-anchor="end" fill="#525252" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12" letter-spacing="1">DATAFLOW AND SERVICE BOUNDARIES</text>
+
+  <!-- Column 1 -->
+  <rect x="40" y="84" width="250" height="364" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+  <rect x="40" y="84" width="250" height="38" fill="#111111"/>
+  <text x="56" y="108" fill="#FFFFFF" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">01 / INGESTION + DEDUP</text>
+
+  <text x="56" y="148" fill="#111111" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="13" font-weight="700">Sources</text>
+  <text x="56" y="168" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">- RSS Poller (ETag / 304 cache)</text>
+  <text x="56" y="188" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">- GDELT JSON API Collector</text>
+  <text x="56" y="208" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">- Raw Vault Archive (YYYY/MM/DD)</text>
+
+  <line x1="56" y1="228" x2="274" y2="228" stroke="#E5E5E0" stroke-width="1"/>
+
+  <text x="56" y="252" fill="#111111" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="13" font-weight="700">Hygiene + Deduplication</text>
+  <text x="56" y="272" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">- HTML Strip + UTF-8 + UTC Norm</text>
+  <text x="56" y="292" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">- Canonical URL SHA-256 Hash</text>
+  <text x="56" y="312" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">- 48h Redis SimHash Near-Dedup</text>
+  <text x="56" y="332" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">- Short-Alert Bypass Guard</text>
+
+  <line x1="56" y1="352" x2="274" y2="352" stroke="#E5E5E0" stroke-width="1"/>
+
+  <text x="56" y="376" fill="#E11D48" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1">REDIS STREAMS</text>
+  <text x="56" y="396" fill="#262626" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">stream:raw_articles</text>
+  <text x="56" y="414" fill="#262626" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">stream:clean_articles</text>
+  <text x="56" y="432" fill="#525252" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="11">XAUTOCLAIM PEL + stream:dlq</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="290" y1="266" x2="322" y2="266" stroke="#E11D48" stroke-width="2"/>
+  <polygon points="322,261 332,266 322,271" fill="#E11D48"/>
+
+  <!-- Column 2 -->
+  <rect x="334" y="84" width="256" height="364" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+  <rect x="334" y="84" width="256" height="38" fill="#111111"/>
+  <text x="350" y="108" fill="#FFFFFF" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">02 / ONNX CPU ENRICHMENT</text>
+
+  <text x="350" y="148" fill="#111111" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="13" font-weight="700">Local ONNX Models</text>
+  <text x="350" y="168" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">- BGE-small: 384-d Unit Vectors</text>
+  <text x="350" y="188" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">- BGE-small: IPTC Topic Cosine</text>
+  <text x="350" y="208" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">- GLiNER: Zero-Shot Entity Spans</text>
+  <text x="350" y="228" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">- DeBERTa-v3: Entity-Level ABSA</text>
+
+  <line x1="350" y1="248" x2="574" y2="248" stroke="#E5E5E0" stroke-width="1"/>
+
+  <text x="350" y="272" fill="#111111" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="13" font-weight="700">Linking + PR Scoring</text>
+  <text x="350" y="292" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">- Wikidata QID Disambiguator</text>
+  <text x="350" y="312" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">- 8-Point Entity Relevance Score</text>
+  <text x="350" y="332" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">- PR Key-Message Pull-Through</text>
+
+  <line x1="350" y1="352" x2="574" y2="352" stroke="#E5E5E0" stroke-width="1"/>
+
+  <text x="350" y="376" fill="#E11D48" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1">CPU EXECUTION TUNING</text>
+  <text x="350" y="396" fill="#262626" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">CPUExecutionProvider</text>
+  <text x="350" y="414" fill="#262626" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">intra_op=4 | inter_op=1</text>
+  <text x="350" y="432" fill="#525252" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="11">~60 to 420 ms per article on CPU</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="590" y1="266" x2="622" y2="266" stroke="#E11D48" stroke-width="2"/>
+  <polygon points="622,261 632,266 622,271" fill="#E11D48"/>
+
+  <!-- Column 3 -->
+  <rect x="634" y="84" width="256" height="364" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+  <rect x="634" y="84" width="256" height="38" fill="#111111"/>
+  <text x="650" y="108" fill="#FFFFFF" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">03 / HYBRID STORE + RAG</text>
+
+  <text x="650" y="148" fill="#111111" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="13" font-weight="700">PostgreSQL 16 + pgvector</text>
+  <text x="650" y="168" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">- GIN Inverted Index (tsvector)</text>
+  <text x="650" y="188" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">- HNSW Cosine Index (vector 384)</text>
+  <text x="650" y="208" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">- Reciprocal Rank Fusion (RRF)</text>
+
+  <line x1="650" y1="228" x2="874" y2="228" stroke="#E5E5E0" stroke-width="1"/>
+
+  <text x="650" y="252" fill="#111111" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="13" font-weight="700">InBrief LLM + Verifier</text>
+  <text x="650" y="272" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">- Local Ollama (qwen2.5:3b)</text>
+  <text x="650" y="292" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">- Citation + Number + Negation Check</text>
+  <text x="650" y="312" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">- BGE Claim Grounding Score</text>
+
+  <line x1="650" y1="332" x2="874" y2="332" stroke="#E5E5E0" stroke-width="1"/>
+
+  <text x="650" y="356" fill="#E11D48" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1">SENTINEL CRISIS ENGINE</text>
+  <text x="650" y="376" fill="#262626" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">Rolling Z-Score (1h vs 7d)</text>
+  <text x="650" y="396" fill="#262626" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">Multi-Domain Guard (&gt;= 3 domains)</text>
+  <text x="650" y="416" fill="#525252" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="11">2h Cooldown Window per Entity</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="890" y1="266" x2="922" y2="266" stroke="#E11D48" stroke-width="2"/>
+  <polygon points="922,261 932,266 922,271" fill="#E11D48"/>
+
+  <!-- Column 4 -->
+  <rect x="934" y="84" width="226" height="364" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+  <rect x="934" y="84" width="226" height="38" fill="#111111"/>
+  <text x="950" y="108" fill="#FFFFFF" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">04 / SURFACE + OPS</text>
+
+  <text x="950" y="148" fill="#111111" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="13" font-weight="700">Analyst Workbench</text>
+  <text x="950" y="168" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">- Hybrid Search Console</text>
+  <text x="950" y="188" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">- Brand Intelligence</text>
+  <text x="950" y="208" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">- InBrief RAG Studio</text>
+  <text x="950" y="228" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">- Sentinel Crisis Command</text>
+
+  <line x1="950" y1="248" x2="1144" y2="248" stroke="#E5E5E0" stroke-width="1"/>
+
+  <text x="950" y="272" fill="#111111" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="13" font-weight="700">Production Ops</text>
+  <text x="950" y="292" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">- Prometheus GET /metrics</text>
+  <text x="950" y="312" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">- Webhook / Slack / SMTP</text>
+  <text x="950" y="332" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">- DLQ + Failed Retry CLI</text>
+
+  <line x1="950" y1="352" x2="1144" y2="352" stroke="#E5E5E0" stroke-width="1"/>
+
+  <text x="950" y="376" fill="#E11D48" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1">SECURITY GUARDRAILS</text>
+  <text x="950" y="396" fill="#262626" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">Optional X-API-Key Auth</text>
+  <text x="950" y="414" fill="#262626" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">12 req/min Sliding Window</text>
+
+  <line x1="40" y1="476" x2="1160" y2="476" stroke="#111111" stroke-width="1"/>
+  <text x="40" y="498" fill="#525252" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="11" letter-spacing="1">SUPERVISED VIA DOCKER COMPOSE  |  OLLAMA KEEP_ALIVE=5M  |  IDEMPOTENT POSTGRES UPSERTS BY URL_HASH</text>
+</svg>

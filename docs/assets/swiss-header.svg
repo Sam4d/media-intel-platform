@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" role="img" aria-label="Media Intel Platform header">
+  <rect width="1200" height="320" fill="#F7F7F5"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#111111"/>
+  <rect x="40" y="36" width="20" height="20" fill="#E11D48"/>
+  <text x="74" y="51" fill="#111111" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2">SYSTEM SPECIFICATION / V1.0.0</text>
+  <text x="1160" y="51" text-anchor="end" fill="#525252" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12" font-weight="500" letter-spacing="1.5">LOCAL-FIRST CPU ARCHITECTURE</text>
+
+  <line x1="40" y1="74" x2="1160" y2="74" stroke="#111111" stroke-width="1.5"/>
+
+  <text x="40" y="152" fill="#111111" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="64" font-weight="700" letter-spacing="-1.5">Media Intel Platform</text>
+  <text x="40" y="192" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="20" font-weight="400">Real-time news ingestion, ONNX CPU enrichment, hybrid RRF retrieval, grounded RAG, and crisis detection.</text>
+
+  <line x1="40" y1="224" x2="1160" y2="224" stroke="#D4D4D0" stroke-width="1"/>
+  <line x1="320" y1="224" x2="320" y2="300" stroke="#D4D4D0" stroke-width="1"/>
+  <line x1="600" y1="224" x2="600" y2="300" stroke="#D4D4D0" stroke-width="1"/>
+  <line x1="880" y1="224" x2="880" y2="300" stroke="#D4D4D0" stroke-width="1"/>
+
+  <text x="40" y="250" fill="#737373" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">01 / COMPUTE TARGET</text>
+  <text x="40" y="276" fill="#111111" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="15" font-weight="600">Commodity CPU (i3-8100, No GPU)</text>
+
+  <text x="336" y="250" fill="#737373" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">02 / NLP + LLM RUNTIME</text>
+  <text x="336" y="276" fill="#111111" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="15" font-weight="600">ONNX Runtime + Ollama qwen2.5:3b</text>
+
+  <text x="616" y="250" fill="#737373" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">03 / DATA + SEARCH</text>
+  <text x="616" y="276" fill="#111111" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="15" font-weight="600">PostgreSQL 16 (GIN + HNSW) + Redis 7</text>
+
+  <text x="896" y="250" fill="#737373" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">04 / VERIFICATION</text>
+  <text x="896" y="276" fill="#111111" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="15" font-weight="600">50 Automated Tests + Golden Eval Gate</text>
+</svg>

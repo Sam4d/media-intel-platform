@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="100%" role="img" aria-label="Scoring, hybrid retrieval, grounding, and crisis detection methodology">
+  <rect width="1200" height="440" fill="#F7F7F5"/>
+  <line x1="40" y1="56" x2="1160" y2="56" stroke="#111111" stroke-width="1.5"/>
+  <text x="40" y="38" fill="#111111" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2">FIG 02 / SCORING WEIGHTS, HYBRID FUSION, AND GROUNDING GATES</text>
+  <text x="1160" y="38" text-anchor="end" fill="#525252" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12" letter-spacing="1">MATHEMATICAL AND LLM PIPELINE CONTRACTS</text>
+
+  <!-- Quadrant 1 -->
+  <rect x="40" y="80" width="544" height="156" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+  <text x="58" y="108" fill="#E11D48" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">A / 8-POINT ENTITY RELEVANCE MODEL (0.0 TO 8.0)</text>
+  <text x="58" y="134" fill="#111111" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="13" font-weight="600">Separates primary headline subjects from passing body footnotes:</text>
+  <text x="58" y="158" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">1. Headline Presence (+3.0 pts)  |  2. Opening Lead Paragraph (+2.0 pts)</text>
+  <text x="58" y="180" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">3. Mention Frequency Saturation (up to +2.0 pts)  |  4. Prominence Ratio (+1.0 pt)</text>
+  <text x="58" y="206" fill="#525252" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="11">Paired with DeBERTa-v3 per-entity sentiment so rival brands in one headline get separate polarities.</text>
+
+  <!-- Quadrant 2 -->
+  <rect x="616" y="80" width="544" height="156" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+  <text x="634" y="108" fill="#E11D48" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">B / HYBRID RETRIEVAL (RECIPROCAL RANK FUSION)</text>
+  <text x="634" y="134" fill="#111111" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="13" font-weight="600">RRF(d) = 1 / (60 + rank_lexical(d)) + 1 / (60 + rank_semantic(d))</text>
+  <text x="634" y="158" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">- Inverted Index (GIN tsvector): Exact names, tickers, acronyms, regulatory codes</text>
+  <text x="634" y="180" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">- Vector Index (HNSW pgvector): 384-d BGE-small cosine meaning and paraphrases</text>
+  <text x="634" y="206" fill="#525252" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="11">Rank-based fusion avoids brittle raw score normalization between BM25/ts_rank and cosine similarity.</text>
+
+  <!-- Quadrant 3 -->
+  <rect x="40" y="256" width="544" height="156" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+  <text x="58" y="284" fill="#E11D48" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">C / INBRIEF RAG + GROUNDING VERIFIER</text>
+  <text x="58" y="310" fill="#111111" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="13" font-weight="600">Ollama qwen2.5:3b drafts cited claims [1..N] -&gt; 4-step post-check:</text>
+  <text x="58" y="334" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">1. Citation Index Exists  |  2. Numbers Match Source  |  3. Negation Flip Check</text>
+  <text x="58" y="356" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">4. BGE-small Claim-to-Source Cosine Gate -&gt; supported / unverified / unsupported</text>
+  <text x="58" y="382" fill="#525252" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="11">KEEP_ALIVE=5m keeps model warm during active briefings and releases RAM when idle.</text>
+
+  <!-- Quadrant 4 -->
+  <rect x="616" y="256" width="544" height="156" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+  <text x="634" y="284" fill="#E11D48" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">D / SENTINEL CRISIS DETECTOR + PR PULL-THROUGH</text>
+  <text x="634" y="310" fill="#111111" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="13" font-weight="600">Z = (current_1h - mean_7d) / max(std_7d, floor), trigger at Z &gt;= 2.5</text>
+  <text x="634" y="334" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">- Multi-Domain Confirmation: Requires &gt;= 3 unique publisher domains</text>
+  <text x="634" y="356" fill="#404040" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="12">- 2h Cooldown per Entity + PR Key-Message Cosine/Lexical Pull-Through Rate</text>
+  <text x="634" y="382" fill="#525252" font-family="'Helvetica Neue', Helvetica, Inter, Arial, sans-serif" font-size="11">Dispatches alerts and daily digests via HTTP Webhook, Slack, or SMTP.</text>
+</svg>
