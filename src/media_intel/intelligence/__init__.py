@@ -2,8 +2,10 @@ from media_intel.intelligence.grounding import GroundedClaim, GroundingVerifier,
 from media_intel.intelligence.inbrief import InBriefGenerator, InBriefReport, OllamaClient
 from media_intel.intelligence.pullthrough import PullThroughMatcher
 from media_intel.intelligence.relevance import RelevanceScorer, RelevanceWeights
+from media_intel.intelligence.sentinel import CrisisCandidate, SentinelDetector
 
 __all__ = [
+    "CrisisCandidate",
     "GroundedClaim",
     "GroundingVerifier",
     "InBriefGenerator",
@@ -12,5 +14,6 @@ __all__ = [
     "PullThroughMatcher",
     "RelevanceScorer",
     "RelevanceWeights",
+    "SentinelDetector",
     "SourceArticle",
 ]
