@@ -94,6 +94,8 @@ async def test_enrichment_worker_end_to_end_rival_headline_and_provenance() -> N
                         Entity.canonical_name,
                         EntityMention.sentiment_label,
                         EntityMention.sentiment_score,
+                        EntityMention.relevance_8pt,
+                        EntityMention.pull_through_match,
                     )
                     .join(Entity, Entity.id == EntityMention.entity_id)
                     .where(EntityMention.article_id == db_art.id)
@@ -101,8 +103,10 @@ async def test_enrichment_worker_end_to_end_rival_headline_and_provenance() -> N
             ).all()
 
             by_brand: dict[str, list[tuple[str | None, float | None]]] = {}
-            for name, lbl, score in rows:
+            for name, lbl, score, rel_8pt, _pt_match in rows:
+                assert rel_8pt is not None and 1 <= rel_8pt <= 8
                 by_brand.setdefault(name, []).append((lbl, score))
+            assert any(r[4] is not None for r in rows), "Expected PR pull-through match"
             assert "Airbus" in by_brand and "Boeing" in by_brand, f"Got mentions: {by_brand}"
             assert any(lbl == "positive" for lbl, _ in by_brand["Airbus"]), by_brand["Airbus"]
             assert any(lbl == "negative" for lbl, _ in by_brand["Boeing"]), by_brand["Boeing"]

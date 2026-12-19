@@ -22,6 +22,8 @@ from media_intel.enrichment.iptc import DEFAULT_TAXONOMY_PATH, IptcClassifier
 from media_intel.enrichment.linker import DEFAULT_BRANDS_PATH, WikidataEntityLinker
 from media_intel.enrichment.ner import GlinerExtractor
 from media_intel.enrichment.onnx_loader import OnnxModelBundle, get_onnx_models
+from media_intel.intelligence.pullthrough import PullThroughMatcher
+from media_intel.intelligence.relevance import DEFAULT_WEIGHTS_PATH, RelevanceScorer
 from media_intel.storage.models import Article, EntityMention
 from media_intel.streams import STREAM_CLEAN_ARTICLES, STREAM_DLQ
 
@@ -44,9 +46,10 @@ class EnrichmentStats:
 def compute_config_hash(
     brands_path: Path = DEFAULT_BRANDS_PATH,
     taxonomy_path: Path = DEFAULT_TAXONOMY_PATH,
+    weights_path: Path = DEFAULT_WEIGHTS_PATH,
 ) -> str:
     h = hashlib.sha256()
-    for p in (brands_path, taxonomy_path):
+    for p in (brands_path, taxonomy_path, weights_path):
         if p.exists():
             h.update(p.read_bytes())
     return h.hexdigest()[:16]
@@ -90,6 +93,8 @@ class EnrichmentWorker:
         self.ner = GlinerExtractor.from_bundle(bundle)
         self.linker = WikidataEntityLinker.from_bundle(bundle)
         self.absa = DebertaAbsaScorer.from_bundle(bundle)
+        self.relevance = RelevanceScorer.from_yaml()
+        self.pullthrough = PullThroughMatcher(self.iptc.embedder, self.linker.specs)
         self.config_hash = compute_config_hash()
 
     async def setup(self) -> None:
@@ -144,6 +149,15 @@ class EnrichmentWorker:
                 }
             )
 
+        if scored_mentions:
+            rel_by_qid = self.relevance.score_article_entities(title, body, scored_mentions)
+            qids = {m["wikidata_qid"] for m in scored_mentions}
+            pt_by_qid = self.pullthrough.match_article(title, body, qids)
+            for m in scored_mentions:
+                qid = m["wikidata_qid"]
+                m["relevance_8pt"] = rel_by_qid.get(qid, 1)
+                m["pull_through_match"] = pt_by_qid.get(qid)
+
         elapsed_ms = (time.perf_counter() - t0) * 1000
         return {
             "embedding": embedding,
@@ -183,6 +197,8 @@ class EnrichmentWorker:
                         char_span=m["char_span"],
                         sentiment_label=m["sentiment_label"],
                         sentiment_score=m["sentiment_score"],
+                        relevance_8pt=m.get("relevance_8pt"),
+                        pull_through_match=m.get("pull_through_match"),
                     )
                 )
                 saved += 1

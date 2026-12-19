@@ -1,0 +1,10 @@
+# Tunable coefficients for integer 1-8 entity relevance scoring
+base_score: 1.0
+headline_bonus: 3.0
+lead_paragraph_bonus: 1.5
+lead_paragraph_chars: 350
+frequency_bonus_per_extra_mention: 0.75
+max_frequency_bonus: 1.5
+centrality_bonus_max: 1.0
+min_score: 1
+max_score: 8
