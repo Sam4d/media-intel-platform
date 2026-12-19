@@ -1,0 +1,46 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: media-intel-postgres
+    restart: unless-stopped
+    mem_limit: 1536m
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-aisense}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-aisense_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-aisense}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-aisense} -d ${POSTGRES_DB:-aisense}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: media-intel-redis
+    restart: unless-stopped
+    mem_limit: 640m
+    command:
+      - redis-server
+      - --maxmemory
+      - 512mb
+      - --maxmemory-policy
+      - noeviction
+      - --appendonly
+      - "yes"
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pg_data:
+  redis_data:
