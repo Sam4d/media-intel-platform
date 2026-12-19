@@ -20,5 +20,10 @@ class Settings(BaseSettings):
     ort_intra_op_threads: int = 4
     ort_inter_op_threads: int = 1
 
+    # Phase 5 Local LLM (Ollama Qwen2.5-3B-Instruct, auto-unloads after 5m idle)
+    ollama_base_url: str = "http://127.0.0.1:11434"
+    ollama_model: str = "qwen2.5:3b"
+    ollama_keep_alive: str = "5m"
+
 
 settings = Settings()
