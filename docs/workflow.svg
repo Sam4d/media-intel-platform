@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="253" viewBox="0 0 840 253" role="img">
+<title>From news feed to analyst workbench</title>
+<rect width="840" height="253" fill="#0d1117"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="14" y="14" width="13" height="13" fill="#ff786b"/>
+<text x="43" y="27" font-size="16" fill="#c9d1d9" font-weight="700">FROM NEWS FEED TO ANALYST WORKBENCH</text>
+<path d="M14 46H826" stroke="#30363d"/>
+<text x="14" y="87" font-size="20" fill="#ff786b" font-weight="700">01</text>
+<text x="72" y="87" font-size="22" fill="#f0f6fc" font-weight="700">Collect</text>
+<text x="310" y="86" font-size="19" fill="#c9d1d9" font-weight="400">Read RSS and GDELT feeds and save the raw articles.</text>
+<path d="M14 112H826" stroke="#30363d"/>
+<text x="14" y="153" font-size="20" fill="#ff786b" font-weight="700">02</text>
+<text x="72" y="153" font-size="22" fill="#f0f6fc" font-weight="700">Compare</text>
+<text x="310" y="152" font-size="19" fill="#c9d1d9" font-weight="400">Check links and text for copies of the same story.</text>
+<path d="M14 178H826" stroke="#30363d"/>
+<text x="14" y="219" font-size="20" fill="#ff786b" font-weight="700">03</text>
+<text x="72" y="219" font-size="22" fill="#f0f6fc" font-weight="700">Investigate</text>
+<text x="310" y="218" font-size="19" fill="#c9d1d9" font-weight="400">Search coverage and follow citations to the source.</text>
+</g>
+</svg>
