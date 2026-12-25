@@ -2,6 +2,14 @@
   <img src="docs/assets/swiss-header.svg" width="100%" alt="Media Intel Platform v1.0.0 Header" />
 </p>
 
+# Media Intel Platform
+
+A self-hosted news pipeline for analysts tracking companies and events. It collects articles from RSS and GDELT, filters syndicated copies, and runs NLP models on a CPU to identify who appears in each story and how the coverage describes them.
+
+For example, if ten outlets republish the same wire story, an analyst needs to distinguish that repetition from ten independent reports. The pipeline checks for duplicates before measuring coverage trends and generating briefings.
+
+[Explore the architecture](#02-system-architecture) · [Run locally](#06-quickstart-and-running-the-full-stack) · [Open the workbench guide](#07-api-reference-and-analyst-workbench)
+
 ## Table of Contents
 
 1. [What This Software Is](#01-what-this-software-is)
